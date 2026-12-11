@@ -15,8 +15,8 @@
     }
     body {
       font-family: 'Inter', 'Noto Sans KR', sans-serif;
-      background-color: #0b1120;
-      color: #f8fafc;
+      background-color: #f2f4f7;
+      color: #0f172a;
       margin: 0;
       padding: 0;
       overflow: hidden;
@@ -32,7 +32,7 @@
       height: 5px;
     }
     ::-webkit-scrollbar-track {
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(15, 23, 42, 0.4);
     }
     ::-webkit-scrollbar-thumb {
       background: #475569;
@@ -49,7 +49,7 @@
       height: 24px;
       padding: 0 5px;
       border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       color: #0f172a;
       border: 1.5px solid #1e293b;
       font-size: 11px;
@@ -59,27 +59,27 @@
       justify-content: center;
       cursor: pointer;
       user-select: none;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
       transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
       z-index: 15;
     }
     .callout-pin:hover {
       transform: translate(-50%, -50%) scale(1.25);
-      background: #38bdf8;
-      color: #0f172a;
+      background: #0284c7;
+      color: #ffffff;
       border-color: #ffffff;
       z-index: 30;
     }
     .callout-pin.active {
       transform: translate(-50%, -50%) scale(1.38);
-      background: #f59e0b;
-      color: #0f172a;
+      background: #ef4444;
+      color: #ffffff;
       border: 2px solid #ffffff;
-      box-shadow: 0 0 16px rgba(245, 158, 11, 0.95);
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.85);
       z-index: 40;
     }
     .callout-pin.dimmed {
-      opacity: 0.18;
+      opacity: 0.15;
       pointer-events: none;
     }
     /* Range Slider Styling */
@@ -90,66 +90,74 @@
     }
     input[type="range"]::-webkit-slider-runnable-track {
       height: 6px;
-      background: #334155;
+      background: #cbd5e1;
       border-radius: 999px;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      height: 20px;
-      width: 20px;
+      height: 19px;
+      width: 19px;
       border-radius: 50%;
-      background: #38bdf8;
+      background: #0284c7;
       border: 2.5px solid #ffffff;
-      margin-top: -7px;
+      margin-top: -6.5px;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.35);
     }
     /* Mobile Drawer Transition */
     #inspector-drawer {
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
   </style>
 </head>
 <body class="flex flex-col select-none">
 
-  <!-- Top Brand & Model Header -->
-  <header class="bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 z-40 shrink-0">
-    <div class="flex items-center gap-2.5 min-w-0">
-      <!-- JITOOL Red/Orange Brand Badge -->
-      <div class="px-2.5 py-1 rounded-lg bg-gradient-to-b from-red-600 to-amber-600 text-white font-black tracking-tighter text-sm sm:text-base shadow-md shrink-0">
+  <!-- Top Brand & Model Header (Compact single-row on mobile) -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 px-2.5 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-1.5 sm:gap-2 z-40 shrink-0 shadow-md">
+    <div class="flex items-center gap-2 min-w-0">
+      <div class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-gradient-to-b from-red-600 to-amber-500 text-white font-black tracking-tighter text-xs sm:text-base shadow shrink-0">
         JITOOL
       </div>
       <div class="min-w-0">
-        <div class="flex items-center gap-2">
-          <h1 class="text-sm sm:text-base md:text-lg font-extrabold text-white truncate">
-            A1016 <span class="text-sky-400 font-semibold text-xs sm:text-sm">(20GA. 7/16" AUTO STAPLER)</span>
+        <div class="flex items-center gap-1.5">
+          <h1 class="text-xs sm:text-base md:text-lg font-extrabold text-white truncate">
+            A1016 <span class="text-sky-400 font-semibold text-[11px] sm:text-sm">(20GA. 7/16" AUTO STAPLER)</span>
           </h1>
-          <span class="hidden md:inline-block text-[11px] font-mono-code bg-slate-800 text-slate-300 px-2 py-0.5 rounded border border-slate-700">
-            INTERACTIVE 3D MANUAL
+          <span class="hidden xl:inline-block text-[11px] font-mono-code bg-slate-800 text-slate-300 px-2 py-0.5 rounded border border-slate-700">
+            EXPLODED &amp; 3D MANUAL (NO.1~71)
           </span>
         </div>
-        <p class="text-[11px] text-slate-400 truncate">
+        <p class="hidden sm:block text-[11px] text-slate-400 truncate">
           부품 또는 번호(1~71)를 선택하면 품명(DESCRIPTION)과 품번(PART NO.)이 표시됩니다.
         </p>
       </div>
     </div>
 
     <!-- Right Header Controls -->
-    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-      <button id="btn-xray" onclick="toggleXrayMode()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 flex items-center gap-1.5 transition" title="외장 반투명 투시">
-        <span id="xray-indicator" class="w-2 h-2 rounded-full bg-slate-500"></span>
-        <span>X-Ray 투시</span>
+    <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+      <button id="btn-clean-ui" onclick="toggleCleanViewportMode()" class="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white flex items-center gap-1 transition shadow" title="화면 UI 숨기고 제품 전체만 보기">
+        <span id="clean-ui-label">UI 숨김</span>
       </button>
-      <button id="btn-toggle-pins" onclick="toggleCallouts()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 flex items-center gap-1.5 transition" title="번호 핀 켜기/끄기">
-        <span id="pin-indicator" class="w-2 h-2 rounded-full bg-sky-400"></span>
-        <span class="hidden sm:inline">번호 핀</span>
-        <span class="sm:hidden">핀</span>
+      <button id="btn-xray" onclick="toggleXrayMode()" class="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 flex items-center gap-1 transition" title="외장 반투명 내부 투시">
+        <span id="xray-indicator" class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-500"></span>
+        <span>투시</span>
       </button>
-      <button onclick="resetCameraView()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition" title="시점 초기화">
+      <button id="btn-toggle-pins" onclick="toggleCallouts()" class="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 flex items-center gap-1 transition" title="번호 핀 켜기/끄기">
+        <span id="pin-indicator" class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-sky-400"></span>
+        <span>핀</span>
+      </button>
+      <button onclick="resetCameraView()" class="hidden sm:inline-block px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">
         시점 초기화
       </button>
-      <button onclick="exportStandaloneHtml()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shadow" title="단독 실행 HTML 파일로 내보내기">
+      <button onclick="exportStandaloneHtml()" class="hidden sm:inline-block px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shadow" title="HTML 파일로 저장">
         HTML 저장
       </button>
     </div>
@@ -158,158 +166,165 @@
   <!-- Main Workspace Container -->
   <div class="relative flex-1 flex flex-col lg:flex-row overflow-hidden">
 
-    <!-- 3D Viewport Area -->
-    <main class="relative flex-1 h-full bg-[radial-gradient(ellipse_at_top,_#1e293b_0%,_#0b1120_75%)] overflow-hidden">
+    <!-- Light Studio 3D Viewport Area -->
+    <main class="relative flex-1 h-full bg-[radial-gradient(circle_at_50%_45%,_#ffffff_0%,_#eef1f5_62%,_#dfe4ec_100%)] overflow-hidden">
       <!-- Three.js Canvas Mount -->
       <div id="three-container" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
 
       <!-- 2D Projected Number Callout Pins Overlay -->
       <div id="callout-layer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
 
-      <!-- Top Floating Control Bar (Presets, Explode Slider & Operation Demo) -->
-      <div class="absolute top-3 left-3 right-3 lg:right-4 flex flex-col gap-2 pointer-events-none z-20">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+      <!-- Top Floating Control Bar (Compact Single-Row Strips on Mobile) -->
+      <div id="viewport-hud-top" class="absolute top-2 left-2 right-2 sm:top-3 sm:left-3 sm:right-3 lg:right-4 flex flex-col gap-1.5 sm:gap-2 pointer-events-none z-20 transition-opacity duration-200">
+        <div class="flex items-center justify-between gap-1.5 overflow-x-auto no-scrollbar">
 
           <!-- View State Presets -->
-          <div class="pointer-events-auto inline-flex rounded-xl bg-slate-900/90 backdrop-blur-md p-1 border border-slate-700/80 shadow-xl">
-            <button id="preset-asm" onclick="setExplosionTarget(0)" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 transition">
+          <div class="pointer-events-auto inline-flex rounded-lg sm:rounded-xl bg-white/90 backdrop-blur-md p-0.5 sm:p-1 border border-slate-300/90 shadow-sm shrink-0">
+            <button id="preset-asm" onclick="setExplosionTarget(0)" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-bold bg-slate-900 text-white transition">
               조립도
             </button>
-            <button id="preset-half" onclick="setExplosionTarget(0.5)" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
+            <button id="preset-half" onclick="setExplosionTarget(0.5)" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-bold text-slate-600 hover:text-slate-950 transition">
               반분해
             </button>
-            <button id="preset-full" onclick="setExplosionTarget(1)" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
+            <button id="preset-full" onclick="setExplosionTarget(1)" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-bold text-slate-600 hover:text-slate-950 transition">
               완전분해
             </button>
           </div>
 
-          <!-- Interactive Manual Demo Toggles (Magazine Load & Trigger Action) -->
-          <div class="pointer-events-auto flex items-center gap-1.5 bg-slate-900/90 backdrop-blur-md p-1 rounded-xl border border-slate-700/80 shadow-xl">
-            <button id="demo-mag-btn" onclick="toggleMagazineDemo()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700/80 transition flex items-center gap-1">
+          <!-- Interactive Manual Demo Toggles -->
+          <div class="pointer-events-auto flex items-center gap-1 bg-white/90 backdrop-blur-md p-0.5 sm:p-1 rounded-lg sm:rounded-xl border border-slate-300/90 shadow-sm shrink-0">
+            <button id="demo-mag-btn" onclick="toggleMagazineDemo()" class="px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition flex items-center gap-1">
               <span>매거진 개방</span>
             </button>
-            <button id="demo-trig-btn" onclick="triggerFireDemo()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 transition flex items-center gap-1">
+            <button id="demo-trig-btn" onclick="triggerFireDemo()" class="px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition flex items-center gap-1">
               <span>방아쇠 작동</span>
+            </button>
+            <button onclick="resetCameraView()" class="sm:hidden px-2 py-1 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-300 transition">
+              초기화
             </button>
           </div>
         </div>
 
-        <!-- Smooth Explode Slider Bar -->
-        <div class="pointer-events-auto bg-slate-900/85 backdrop-blur-md border border-slate-800 rounded-xl px-3 py-2 flex items-center gap-3 max-w-md shadow-lg">
-          <span class="text-xs font-semibold text-slate-300 whitespace-nowrap">분해 조절</span>
+        <!-- Smooth Explode Slider Bar (Compact on mobile) -->
+        <div class="pointer-events-auto bg-white/85 backdrop-blur-md border border-slate-300/80 rounded-lg sm:rounded-xl px-2.5 sm:px-3 py-1 sm:py-2 flex items-center gap-2 sm:gap-3 max-w-md shadow-sm">
+          <span class="text-[11px] sm:text-xs font-bold text-slate-700 whitespace-nowrap">분해</span>
           <input id="explode-slider" type="range" min="0" max="100" value="0" oninput="onSliderInput(this.value)" class="w-full" />
-          <span id="explode-pct" class="text-xs font-mono-code font-bold text-sky-400 w-10 text-right">0%</span>
+          <span id="explode-pct" class="text-[11px] sm:text-xs font-mono-code font-extrabold text-sky-700 w-9 sm:w-10 text-right">0%</span>
         </div>
 
-        <!-- 3D Viewport Assembly Group Quick Bar -->
-        <div class="pointer-events-auto flex flex-wrap items-center gap-1.5 bg-slate-950/85 backdrop-blur-md border border-slate-800/90 rounded-xl p-1.5 max-w-fit shadow-xl">
-          <span class="text-[11px] font-bold text-slate-400 px-1.5 hidden sm:inline">어셈블리 그룹:</span>
-          <button onclick="setGroupFilter('ALL', true)" data-vgrp="ALL" class="vgrp-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-500 text-slate-950 transition">
+        <!-- 3D Viewport Assembly Group Quick Bar: Single-Row Horizontal Scroll on Mobile -->
+        <div class="pointer-events-auto flex flex-nowrap md:flex-wrap items-center gap-1 sm:gap-1.5 bg-white/85 backdrop-blur-md border border-slate-300/80 rounded-lg sm:rounded-xl p-1 sm:p-1.5 w-full md:max-w-fit overflow-x-auto no-scrollbar shadow-sm">
+          <span class="hidden md:inline text-[11px] font-bold text-slate-500 px-1.5">어셈블리 그룹:</span>
+          <button onclick="setGroupFilter('ALL', true)" data-vgrp="ALL" class="vgrp-btn shrink-0 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[11px] font-bold bg-slate-900 text-white transition">
             전체 (71)
           </button>
-          <button onclick="setGroupFilter('CYLINDER', true)" data-vgrp="CYLINDER" class="vgrp-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800/90 text-cyan-300 hover:bg-slate-700 border border-cyan-500/30 transition">
-            ● 실린더/피스톤 (1~11)
+          <button onclick="setGroupFilter('CYLINDER', true)" data-vgrp="CYLINDER" class="vgrp-btn shrink-0 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[11px] font-semibold bg-slate-100 text-cyan-800 hover:bg-slate-200 border border-cyan-300 transition">
+            ● 실린더/피스톤
           </button>
-          <button onclick="setGroupFilter('VALVE', true)" data-vgrp="VALVE" class="vgrp-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800/90 text-amber-300 hover:bg-slate-700 border border-amber-500/30 transition">
-            ● 밸브/트리거 (12~43)
+          <button onclick="setGroupFilter('VALVE', true)" data-vgrp="VALVE" class="vgrp-btn shrink-0 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[11px] font-semibold bg-slate-100 text-amber-800 hover:bg-slate-200 border border-amber-300 transition">
+            ● 밸브/트리거
           </button>
-          <button onclick="setGroupFilter('BODY', true)" data-vgrp="BODY" class="vgrp-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800/90 text-emerald-300 hover:bg-slate-700 border border-emerald-500/30 transition">
-            ● 바디/배기 (44~51)
+          <button onclick="setGroupFilter('BODY', true)" data-vgrp="BODY" class="vgrp-btn shrink-0 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[11px] font-semibold bg-slate-100 text-emerald-800 hover:bg-slate-200 border border-emerald-300 transition">
+            ● 바디/배기
           </button>
-          <button onclick="setGroupFilter('MAGAZINE', true)" data-vgrp="MAGAZINE" class="vgrp-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800/90 text-purple-300 hover:bg-slate-700 border border-purple-500/30 transition">
-            ● 매거진/레버 (52~71)
+          <button onclick="setGroupFilter('MAGAZINE', true)" data-vgrp="MAGAZINE" class="vgrp-btn shrink-0 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[11px] font-semibold bg-slate-100 text-purple-800 hover:bg-slate-200 border border-purple-300 transition">
+            ● 매거진/레버
           </button>
 
-          <!-- Isolate Group Toggle (Visible when a specific group is active) -->
-          <button id="btn-isolate-group" onclick="toggleIsolateGroup()" class="hidden ml-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/50 transition">
-            선택 그룹만 보기: OFF
+          <!-- Isolate Group Toggle -->
+          <button id="btn-isolate-group" onclick="toggleIsolateGroup()" class="hidden shrink-0 ml-0.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[11px] font-bold bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 transition">
+            선택 그룹만: OFF
           </button>
         </div>
       </div>
 
       <!-- Bottom-Left Camera Angles & Touch Hint (Desktop & Tablet) -->
       <div class="hidden sm:flex absolute bottom-4 left-4 items-center gap-2 z-20">
-        <div class="bg-slate-900/85 backdrop-blur-md border border-slate-800 rounded-xl p-1 flex items-center gap-1 shadow-lg text-xs">
-          <button onclick="setCameraAngle('hero')" class="px-2.5 py-1 rounded-lg hover:bg-slate-800 text-slate-200 transition">기본각도</button>
-          <button onclick="setCameraAngle('left')" class="px-2.5 py-1 rounded-lg hover:bg-slate-800 text-slate-200 transition">좌측면</button>
-          <button onclick="setCameraAngle('right')" class="px-2.5 py-1 rounded-lg hover:bg-slate-800 text-slate-200 transition">우측면</button>
-          <button onclick="setCameraAngle('front')" class="px-2.5 py-1 rounded-lg hover:bg-slate-800 text-slate-200 transition">정면</button>
+        <div class="bg-white/90 backdrop-blur-md border border-slate-300 rounded-xl p-1 flex items-center gap-1 shadow-sm text-xs">
+          <button onclick="setCameraAngle('hero')" class="px-2.5 py-1 rounded-lg hover:bg-slate-200 text-slate-800 font-semibold transition">기본각도</button>
+          <button onclick="setCameraAngle('left')" class="px-2.5 py-1 rounded-lg hover:bg-slate-200 text-slate-800 font-semibold transition">좌측면</button>
+          <button onclick="setCameraAngle('right')" class="px-2.5 py-1 rounded-lg hover:bg-slate-200 text-slate-800 font-semibold transition">우측면</button>
+          <button onclick="setCameraAngle('front')" class="px-2.5 py-1 rounded-lg hover:bg-slate-200 text-slate-800 font-semibold transition">정면</button>
         </div>
-        <span class="text-[11px] text-slate-400 bg-slate-950/75 px-2.5 py-1.5 rounded-lg border border-slate-800/80">
+        <span class="text-[11px] text-slate-600 bg-white/85 px-2.5 py-1.5 rounded-lg border border-slate-300 font-medium">
           드래그: 회전 · 휠/핀치: 확대 · 부품 클릭: 상세정보
         </span>
       </div>
 
-      <!-- Mobile Quick Bottom Floating Pill (When Drawer is Collapsed on Mobile) -->
-      <div class="lg:hidden absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between gap-2 bg-slate-900/95 backdrop-blur-md border border-amber-500/60 rounded-2xl px-3 py-2.5 shadow-2xl" onclick="toggleMobileDrawer(true)">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <span id="mob-pill-no" class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-sm flex items-center justify-center shrink-0">45</span>
-          <div class="min-w-0">
-            <div id="mob-pill-desc" class="text-xs font-bold text-white truncate">바디 (Body)</div>
-            <div id="mob-pill-partno" class="text-[11px] font-mono-code text-sky-400 truncate">S71ALM-B-001</div>
-          </div>
+      <!-- Mobile Compact Bottom Drawer Launcher Bar (Slim 42px height) -->
+      <div id="mobile-bottom-bar" class="lg:hidden absolute bottom-2 left-2.5 right-2.5 z-20 h-[42px] flex items-center justify-between gap-2 bg-slate-900/95 backdrop-blur-md border border-slate-700 rounded-xl px-2.5 shadow-xl text-white transition-opacity duration-200" onclick="toggleMobileDrawer(true)">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="mob-pill-no" class="px-1.5 py-0.5 rounded bg-red-600 text-white font-extrabold text-xs shrink-0">45</span>
+          <span id="mob-pill-desc" class="text-xs font-bold text-white truncate">바디 (Body)</span>
+          <span id="mob-pill-partno" class="hidden xs:inline text-[10px] font-mono-code text-sky-400 truncate">· S71ALM-B-001</span>
         </div>
-        <button class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-xs font-semibold text-amber-300 border border-slate-700 shrink-0">
-          부품목록 ▲
+        <button class="px-2 py-1 rounded-lg bg-slate-800 text-[11px] font-bold text-sky-300 border border-slate-700 shrink-0">
+          부품 목록 (71개) 열기 ▲
         </button>
       </div>
     </main>
 
     <!-- Right Side Drawer (Desktop) / Bottom Sheet (Mobile) -->
-    <aside id="inspector-drawer" class="fixed lg:static inset-x-0 bottom-0 h-[74dvh] lg:h-full w-full lg:w-[410px] xl:w-[440px] bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-800 flex flex-col z-30 rounded-t-3xl lg:rounded-none shadow-2xl translate-y-full lg:translate-y-0">
+    <aside id="inspector-drawer" class="fixed lg:static inset-x-0 bottom-0 h-[85dvh] lg:h-full w-full lg:w-[410px] xl:w-[440px] bg-slate-900 text-slate-100 border-t lg:border-t-0 lg:border-l border-slate-800 flex flex-col z-30 rounded-t-3xl lg:rounded-none shadow-2xl translate-y-full lg:translate-y-0">
 
       <!-- Mobile Drawer Handle Bar -->
-      <div class="lg:hidden flex items-center justify-between px-4 pt-2.5 pb-1.5 border-b border-slate-800/80" onclick="toggleMobileDrawer(false)">
-        <div class="w-10 h-1.5 rounded-full bg-slate-700 mx-auto"></div>
-        <button class="text-xs text-slate-400 hover:text-white font-semibold px-2 py-0.5">닫기 ✕</button>
+      <div class="lg:hidden flex items-center justify-between px-4 pt-2 pb-1 border-b border-slate-800 shrink-0" onclick="toggleMobileDrawer(false)">
+        <span class="text-[11px] font-bold text-slate-400">전체 부품일람표 (1~71번 스크롤)</span>
+        <div class="w-10 h-1.5 rounded-full bg-slate-700"></div>
+        <button class="text-xs text-sky-400 hover:text-white font-bold px-2 py-0.5">3D 보기 ✕</button>
       </div>
 
-      <!-- Selected Part Inspector Card -->
-      <div class="p-3.5 sm:p-4 bg-slate-900 border-b border-slate-800 shrink-0">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+      <!-- Selected Part Inspector Card (Compact on Mobile so 1~71 list gets maximum space) -->
+      <div class="p-2.5 sm:p-4 bg-slate-900 border-b border-slate-800 shrink-0">
+        <div class="hidden sm:flex items-center justify-between mb-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-red-400 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
             선택된 부품 정보 (PART DETAIL)
           </span>
-          <span id="detail-group-badge" class="text-[11px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded-md border border-slate-700">
-            바디/외장
+          <span id="detail-group-badge" class="text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded-md font-semibold">
+            바디 / 배기부 (No. 44 ~ 51)
           </span>
         </div>
 
-        <div class="flex items-start gap-3">
+        <div class="flex items-center sm:items-start gap-2.5 sm:gap-3">
           <!-- Large Part NO Badge -->
-          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 flex flex-col items-center justify-center shrink-0 shadow-lg">
-            <span class="text-[10px] font-extrabold leading-none opacity-80">NO.</span>
-            <span id="detail-no" class="text-2xl font-black leading-tight">45</span>
+          <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-gradient-to-br from-red-500 to-red-700 text-white flex flex-col items-center justify-center shrink-0 shadow-lg">
+            <span class="text-[9px] sm:text-[10px] font-extrabold leading-none opacity-85">NO.</span>
+            <span id="detail-no" class="text-lg sm:text-2xl font-black leading-tight">45</span>
           </div>
 
           <!-- DESCRIPTION, PART NO, QTY -->
           <div class="flex-1 min-w-0">
-            <div class="text-[10px] uppercase tracking-wider text-slate-400">DESCRIPTION (품명)</div>
-            <div id="detail-desc" class="text-base sm:text-lg font-extrabold text-white leading-snug truncate">
-              바디 (Body)
+            <div class="flex items-center justify-between gap-1">
+              <div id="detail-desc" class="text-sm sm:text-lg font-extrabold text-white leading-snug truncate">
+                바디 (Body)
+              </div>
+              <div class="flex items-center gap-1 shrink-0 sm:hidden">
+                <button onclick="navigatePart(-1)" class="px-2 py-1 rounded bg-slate-800 text-slate-200 text-[11px] font-bold">◀</button>
+                <button onclick="navigatePart(1)" class="px-2 py-1 rounded bg-slate-800 text-slate-200 text-[11px] font-bold">▶</button>
+              </div>
             </div>
 
-            <div class="mt-2 flex items-center justify-between gap-2 bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5">
+            <div class="mt-1 sm:mt-2 flex items-center justify-between gap-2 bg-slate-950 border border-slate-800 rounded-lg sm:rounded-xl px-2.5 py-1.5 sm:px-3 sm:py-1.5">
               <div class="min-w-0">
-                <div class="text-[10px] text-slate-400">PART NO. (품번)</div>
-                <div id="detail-partno" class="text-sm font-mono-code font-bold text-sky-400 truncate">S71ALM-B-001</div>
+                <div class="hidden sm:block text-[10px] text-slate-400">PART NO. (품번)</div>
+                <div id="detail-partno" class="text-xs sm:text-sm font-mono-code font-bold text-sky-400 truncate">S71ALM-B-001</div>
               </div>
               <div class="flex items-center gap-2 shrink-0">
                 <div class="text-right">
-                  <div class="text-[10px] text-slate-400">QTY</div>
-                  <div id="detail-qty" class="text-sm font-mono-code font-bold text-emerald-400">1</div>
+                  <span class="text-[10px] text-slate-400 mr-1">QTY</span>
+                  <span id="detail-qty" class="text-xs sm:text-sm font-mono-code font-bold text-emerald-400">1</span>
                 </div>
-                <button onclick="copyCurrentPartNo()" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 text-xs font-bold transition">
-                  품번 복사
+                <button onclick="copyCurrentPartNo()" class="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 text-[11px] sm:text-xs font-bold transition">
+                  복사
                 </button>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Prev / Next & Camera Focus Row -->
-        <div class="mt-3 flex items-center justify-between gap-2 text-xs">
+        <!-- Prev / Next & Camera Focus Row (Desktop) -->
+        <div class="hidden sm:flex mt-3 items-center justify-between gap-2 text-xs">
           <button onclick="navigatePart(-1)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">
             ◀ 이전 (NO.)
           </button>
@@ -323,43 +338,47 @@
       </div>
 
       <!-- Group Filter Pills & Search -->
-      <div class="p-3 bg-slate-950/60 border-b border-slate-800 flex flex-col gap-2 shrink-0">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-bold text-slate-400">어셈블리 그룹 필터 (ASSEMBLY GROUP)</span>
-          <span id="group-summary-text" class="text-[11px] font-mono-code text-sky-400">전체 71개 부품</span>
-        </div>
-
+      <div class="p-2.5 sm:p-3 bg-slate-950/70 border-b border-slate-800 flex flex-col gap-1.5 sm:gap-2 shrink-0">
         <!-- Group Filter Tabs -->
-        <div class="flex items-center gap-1 overflow-x-auto pb-1 no-scrollbar">
-          <button onclick="setGroupFilter('ALL', true)" data-grp="ALL" class="grp-tab px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 whitespace-nowrap transition">전체 (71)</button>
-          <button onclick="setGroupFilter('CYLINDER', true)" data-grp="CYLINDER" class="grp-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-cyan-300 hover:bg-slate-700 whitespace-nowrap transition">실린더/피스톤 (11)</button>
-          <button onclick="setGroupFilter('VALVE', true)" data-grp="VALVE" class="grp-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-amber-300 hover:bg-slate-700 whitespace-nowrap transition">밸브/트리거 (32)</button>
-          <button onclick="setGroupFilter('BODY', true)" data-grp="BODY" class="grp-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-emerald-300 hover:bg-slate-700 whitespace-nowrap transition">바디/배기 (8)</button>
-          <button onclick="setGroupFilter('MAGAZINE', true)" data-grp="MAGAZINE" class="grp-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-purple-300 hover:bg-slate-700 whitespace-nowrap transition">매거진/레버 (20)</button>
+        <div class="flex items-center gap-1 overflow-x-auto pb-0.5 no-scrollbar">
+          <button onclick="setGroupFilter('ALL', false)" data-grp="ALL" class="grp-tab shrink-0 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-sky-500 text-slate-950 whitespace-nowrap transition">전체 (1~71)</button>
+          <button onclick="setGroupFilter('CYLINDER', false)" data-grp="CYLINDER" class="grp-tab shrink-0 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold bg-slate-800 text-cyan-300 hover:bg-slate-700 whitespace-nowrap transition">실린더/피스톤</button>
+          <button onclick="setGroupFilter('VALVE', false)" data-grp="VALVE" class="grp-tab shrink-0 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold bg-slate-800 text-amber-300 hover:bg-slate-700 whitespace-nowrap transition">밸브/트리거</button>
+          <button onclick="setGroupFilter('BODY', false)" data-grp="BODY" class="grp-tab shrink-0 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold bg-slate-800 text-emerald-300 hover:bg-slate-700 whitespace-nowrap transition">바디/배기</button>
+          <button onclick="setGroupFilter('MAGAZINE', false)" data-grp="MAGAZINE" class="grp-tab shrink-0 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold bg-slate-800 text-purple-300 hover:bg-slate-700 whitespace-nowrap transition">매거진/레버</button>
         </div>
 
-        <!-- Search Input -->
-        <div class="relative">
-          <input
-            id="search-input"
-            type="text"
-            placeholder="번호(1~71), 품명(캡, 바디, 오링...), 품번 검색..."
-            oninput="renderPartsTable(false)"
-            class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-400"
-          />
-          <button id="search-clear" onclick="clearSearchInput()" class="hidden absolute right-2.5 top-2 text-xs text-slate-400 hover:text-white">✕</button>
+        <!-- Search Input + Quick Top/Bottom Scroll Jumpers -->
+        <div class="flex items-center gap-1.5">
+          <div class="relative flex-1">
+            <input
+              id="search-input"
+              type="text"
+              placeholder="번호(1~71), 품명, 품번 검색..."
+              oninput="renderPartsTable(false)"
+              class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 sm:py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-400"
+            />
+            <button id="search-clear" onclick="clearSearchInput()" class="hidden absolute right-2.5 top-1.5 sm:top-2 text-xs text-slate-400 hover:text-white">✕</button>
+          </div>
+          <button onclick="scrollPartsList('top')" class="px-2 py-1.5 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-300 border border-slate-700 shrink-0" title="1번 맨위로">
+            1번▲
+          </button>
+          <button onclick="scrollPartsList('bottom')" class="px-2 py-1.5 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-300 border border-slate-700 shrink-0" title="71번 맨아래로">
+            71번▼
+          </button>
         </div>
+        <span id="group-summary-text" class="hidden">전체 71개 부품</span>
       </div>
 
-      <!-- Complete 71-Item Parts Table -->
-      <div class="flex-1 overflow-y-auto">
+      <!-- Complete 71-Item Parts Table - Smooth Touch Scroll from 1 to 71 -->
+      <div id="parts-scroll-container" class="flex-1 overflow-y-auto overscroll-contain touch-pan-y pb-6">
         <table class="w-full text-left border-collapse text-xs">
           <thead class="bg-slate-950 sticky top-0 z-10 text-slate-400 border-b border-slate-800">
             <tr>
               <th class="py-2 px-2.5 text-center w-12 font-bold">NO.</th>
-              <th class="py-2 px-2 font-bold">DESCRIPTION</th>
+              <th class="py-2 px-2 font-bold">DESCRIPTION (1~71)</th>
               <th class="py-2 px-2 font-bold">PART NO.</th>
-              <th class="py-2 px-2.5 text-center w-12 font-bold">QTY</th>
+              <th class="py-2 px-2.5 text-center w-11 font-bold">QTY</th>
             </tr>
           </thead>
           <tbody id="parts-tbody" class="divide-y divide-slate-800/60">
@@ -471,6 +490,7 @@
     let isolateSelectedGroup = false;
     let xrayBodyMode = false;
     let showCalloutPins = true;
+    let isCleanViewport = false;
     let currentExplosion = 0.0;
     let targetExplosion = 0.0;
 
@@ -484,6 +504,33 @@
     const partRegistry = {}; // { [no]: { groupObj, asmPos, expPos, pinEl } }
     const raycaster = new THREE.Raycaster();
     const pointerNDC = new THREE.Vector2();
+
+    // Procedural Studio Reflection Environment Map
+    function createStudioEnvMap(rendererInstance) {
+      const pmrem = new THREE.PMREMGenerator(rendererInstance);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0xdce2ea);
+
+      const topPanel = new THREE.Mesh(
+        new THREE.PlaneGeometry(32, 32),
+        new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
+      );
+      topPanel.rotation.x = Math.PI / 2;
+      topPanel.position.y = 14;
+      envScene.add(topPanel);
+
+      const frontPanel = new THREE.Mesh(
+        new THREE.PlaneGeometry(24, 16),
+        new THREE.MeshBasicMaterial({ color: 0xf8fafc, side: THREE.DoubleSide })
+      );
+      frontPanel.position.set(-10, 6, 14);
+      frontPanel.lookAt(0, 0, 0);
+      envScene.add(frontPanel);
+
+      const envRT = pmrem.fromScene(envScene, 0.04);
+      pmrem.dispose();
+      return envRT.texture;
+    }
 
     // Procedural Canvas Texture: Vertical Black "JITOOL" Badge
     function createJitoolSideBadgeTexture() {
@@ -607,11 +654,16 @@
       const container = document.getElementById("three-container");
       const w = container.clientWidth;
       const h = container.clientHeight;
+      const isMobile = w < 768;
 
       scene = new THREE.Scene();
 
-      camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 100);
-      camera.position.set(-5.8, 3.4, 8.6);
+      camera = new THREE.PerspectiveCamera(isMobile ? 42 : 35, w / h, 0.1, 100);
+      if (isMobile) {
+        camera.position.set(-7.2, 4.1, 10.6);
+      } else {
+        camera.position.set(-5.8, 3.4, 8.6);
+      }
 
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setSize(w, h);
@@ -619,40 +671,43 @@
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.15;
+      renderer.toneMappingExposure = 1.08;
       container.appendChild(renderer.domElement);
+
+      // Studio reflection environment
+      scene.environment = createStudioEnvMap(renderer);
 
       // OrbitControls (Touch & Mouse)
       controls = new THREE.OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true;
       controls.dampingFactor = 0.07;
-      controls.target.set(0.0, -0.15, 0);
+      controls.target.set(0.0, isMobile ? -0.25 : -0.15, 0);
       controls.minDistance = 3.5;
-      controls.maxDistance = 24;
+      controls.maxDistance = 26;
       controls.update();
 
       // Studio Lighting Setup
-      const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0x1e293b, 0.85);
+      const hemiLight = new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 0.9);
       scene.add(hemiLight);
 
-      const keyLight = new THREE.DirectionalLight(0xffffff, 1.25);
+      const keyLight = new THREE.DirectionalLight(0xffffff, 1.3);
       keyLight.position.set(-6, 12, 10);
       keyLight.castShadow = true;
       keyLight.shadow.mapSize.width = 1024;
       keyLight.shadow.mapSize.height = 1024;
       scene.add(keyLight);
 
-      const rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.55);
+      const rimLight = new THREE.DirectionalLight(0xe0f2fe, 0.55);
       rimLight.position.set(10, 4, -8);
       scene.add(rimLight);
 
-      const bottomFill = new THREE.DirectionalLight(0xe2e8f0, 0.4);
+      const bottomFill = new THREE.DirectionalLight(0xf1f5f9, 0.45);
       bottomFill.position.set(0, -10, 4);
       scene.add(bottomFill);
 
       // Subtle Studio Floor Shadow Receiver
-      const floorGeo = new THREE.PlaneGeometry(32, 32);
-      const floorMat = new THREE.ShadowMaterial({ opacity: 0.28 });
+      const floorGeo = new THREE.PlaneGeometry(34, 34);
+      const floorMat = new THREE.ShadowMaterial({ opacity: 0.16 });
       const floor = new THREE.Mesh(floorGeo, floorMat);
       floor.rotation.x = -Math.PI / 2;
       floor.position.y = -2.28;
@@ -1166,7 +1221,7 @@
 
         // Update 2D screen badge coordinates
         if (item.pinEl) {
-          if (!showCalloutPins) {
+          if (!showCalloutPins || isCleanViewport || !item.obj.visible) {
             item.pinEl.style.display = "none";
           } else {
             projVec.copy(item.obj.position);
@@ -1197,9 +1252,12 @@
     function handleResize() {
       const container = document.getElementById("three-container");
       if (!container || !renderer) return;
-      camera.aspect = container.clientWidth / container.clientHeight;
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      camera.fov = w < 768 ? 42 : 35;
+      camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setSize(w, h);
     }
 
     // =========================================================================
@@ -1224,7 +1282,7 @@
       // Update Mobile Bottom Floating Pill
       document.getElementById("mob-pill-no").textContent = part.no;
       document.getElementById("mob-pill-desc").textContent = part.desc;
-      document.getElementById("mob-pill-partno").textContent = part.partNo;
+      document.getElementById("mob-pill-partno").textContent = `· ${part.partNo}`;
 
       // Highlight selected 3D mesh & badge
       Object.entries(partRegistry).forEach(([key, entry]) => {
@@ -1235,8 +1293,8 @@
         entry.obj.traverse((child) => {
           if (child.isMesh && child.material && child.material.emissive) {
             if (isCurrent) {
-              child.material.emissive.setHex(0xd97706);
-              child.material.emissiveIntensity = 0.45;
+              child.material.emissive.setHex(0xdc2626);
+              child.material.emissiveIntensity = 0.42;
             } else {
               child.material.emissive.setHex(0x000000);
               child.material.emissiveIntensity = 0;
@@ -1264,7 +1322,6 @@
       document.getElementById("explode-slider").value = pct;
       document.getElementById("explode-pct").textContent = `${pct}%`;
 
-      // Update preset button active styling
       const presets = [
         { id: "preset-asm", active: targetExplosion === 0 },
         { id: "preset-half", active: Math.abs(targetExplosion - 0.5) < 0.05 },
@@ -1274,13 +1331,34 @@
         const el = document.getElementById(p.id);
         if (!el) return;
         el.className = p.active
-          ? "px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 transition"
-          : "px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition";
+          ? "px-2 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-bold bg-slate-900 text-white transition"
+          : "px-2 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-bold text-slate-600 hover:text-slate-950 transition";
       });
     }
 
     function onSliderInput(val) {
       setExplosionTarget(Number(val) / 100);
+    }
+
+    function toggleCleanViewportMode() {
+      isCleanViewport = !isCleanViewport;
+      const topHud = document.getElementById("viewport-hud-top");
+      const botBar = document.getElementById("mobile-bottom-bar");
+      const label = document.getElementById("clean-ui-label");
+      const btn = document.getElementById("btn-clean-ui");
+
+      if (isCleanViewport) {
+        topHud.style.display = "none";
+        if (botBar) botBar.style.display = "none";
+        toggleMobileDrawer(false);
+        label.textContent = "UI 보이기";
+        btn.className = "px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 flex items-center gap-1 transition shadow";
+      } else {
+        topHud.style.display = "flex";
+        if (botBar) botBar.style.display = "";
+        label.textContent = "UI 숨김";
+        btn.className = "px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white flex items-center gap-1 transition shadow";
+      }
     }
 
     function toggleMagazineDemo() {
@@ -1290,10 +1368,10 @@
       isMagazineOpen = !isMagazineOpen;
       const btn = document.getElementById("demo-mag-btn");
       if (isMagazineOpen) {
-        btn.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 transition flex items-center gap-1";
+        btn.className = "px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-bold bg-sky-600 text-white transition flex items-center gap-1";
         btn.innerHTML = "<span>매거진 닫기</span>";
       } else {
-        btn.className = "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700/80 transition flex items-center gap-1";
+        btn.className = "px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition flex items-center gap-1";
         btn.innerHTML = "<span>매거진 개방</span>";
       }
     }
@@ -1310,26 +1388,28 @@
       const dot = document.getElementById("pin-indicator");
       const btn = document.getElementById("btn-toggle-pins");
       if (showCalloutPins) {
-        dot.className = "w-2 h-2 rounded-full bg-sky-400";
+        dot.className = "w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-sky-400";
         btn.classList.add("text-sky-300");
         btn.classList.remove("text-slate-400");
       } else {
-        dot.className = "w-2 h-2 rounded-full bg-slate-500";
+        dot.className = "w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-500";
         btn.classList.remove("text-sky-300");
         btn.classList.add("text-slate-400");
       }
     }
 
     function setCameraAngle(angle) {
-      controls.target.set(0.0, -0.15, 0);
+      const isMobile = window.innerWidth < 768;
+      const distScale = isMobile ? 1.24 : 1.0;
+      controls.target.set(0.0, isMobile ? -0.25 : -0.15, 0);
       if (angle === "hero") {
-        camera.position.set(-5.8, 3.4, 8.6);
+        camera.position.set(-5.8 * distScale, 3.4 * distScale, 8.6 * distScale);
       } else if (angle === "left") {
-        camera.position.set(0, 0.2, 10.2);
+        camera.position.set(0, 0.2, 10.2 * distScale);
       } else if (angle === "right") {
-        camera.position.set(0, 0.2, -10.2);
+        camera.position.set(0, 0.2, -10.2 * distScale);
       } else if (angle === "front") {
-        camera.position.set(-10.2, 0.4, 0.2);
+        camera.position.set(-10.2 * distScale, 0.4, 0.2);
       }
       controls.update();
     }
@@ -1351,18 +1431,18 @@
       // Sync Part List Group Tabs
       document.querySelectorAll(".grp-tab").forEach((btn) => {
         if (btn.dataset.grp === group) {
-          btn.className = "grp-tab px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 whitespace-nowrap transition";
+          btn.className = "grp-tab shrink-0 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-sky-500 text-slate-950 whitespace-nowrap transition";
         } else {
-          btn.className = "grp-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap transition";
+          btn.className = "grp-tab shrink-0 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap transition";
         }
       });
 
       // Sync 3D Viewport Quick Group Bar Buttons
       document.querySelectorAll(".vgrp-btn").forEach((btn) => {
         if (btn.dataset.vgrp === group) {
-          btn.className = "vgrp-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-500 text-slate-950 shadow transition";
+          btn.className = "vgrp-btn shrink-0 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[11px] font-bold bg-slate-900 text-white shadow transition";
         } else {
-          btn.className = "vgrp-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-700 border border-slate-700/80 transition";
+          btn.className = "vgrp-btn shrink-0 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300 transition";
         }
       });
 
@@ -1401,11 +1481,11 @@
     function updateIsolateButtonUI() {
       const isoBtn = document.getElementById("btn-isolate-group");
       if (isolateSelectedGroup) {
-        isoBtn.textContent = "선택 그룹만 보기: ON";
-        isoBtn.className = "ml-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-500 text-white shadow transition";
+        isoBtn.textContent = "선택 그룹만: ON";
+        isoBtn.className = "shrink-0 ml-0.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[11px] font-bold bg-rose-600 text-white shadow transition";
       } else {
-        isoBtn.textContent = "선택 그룹만 보기: OFF";
-        isoBtn.className = "ml-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/50 transition";
+        isoBtn.textContent = "선택 그룹만: OFF";
+        isoBtn.className = "shrink-0 ml-0.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[11px] font-bold bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 transition";
       }
     }
 
@@ -1414,10 +1494,10 @@
       const dot = document.getElementById("xray-indicator");
       const btn = document.getElementById("btn-xray");
       if (xrayBodyMode) {
-        dot.className = "w-2 h-2 rounded-full bg-amber-400";
+        dot.className = "w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-400";
         btn.classList.add("text-amber-300", "border-amber-500/50");
       } else {
-        dot.className = "w-2 h-2 rounded-full bg-slate-500";
+        dot.className = "w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-500";
         btn.classList.remove("text-amber-300", "border-amber-500/50");
       }
       applyGroupVisibilityAndOpacity();
@@ -1501,12 +1581,12 @@
               id="part-row-${p.no}"
               onclick="selectPart(${p.no}, false)"
               class="cursor-pointer transition ${
-                active ? "bg-amber-500/20 text-white font-bold" : "hover:bg-slate-800/75 text-slate-300"
+                active ? "bg-red-500/20 text-white font-bold" : "hover:bg-slate-800/75 text-slate-300"
               }"
             >
               <td class="py-2 px-2.5 text-center">
                 <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-[11px] font-extrabold ${
-                  active ? "bg-amber-500 text-slate-950" : "bg-slate-800 text-slate-200 border border-slate-700"
+                  active ? "bg-red-600 text-white" : "bg-slate-800 text-slate-200 border border-slate-700"
                 }">
                   ${p.no}
                 </span>
@@ -1537,6 +1617,15 @@
       renderPartsTable(false);
     }
 
+    function scrollPartsList(direction) {
+      const scroller = document.getElementById("parts-scroll-container");
+      if (!scroller) return;
+      scroller.scrollTo({
+        top: direction === "top" ? 0 : scroller.scrollHeight,
+        behavior: "smooth"
+      });
+    }
+
     function copyCurrentPartNo() {
       const partNoText = document.getElementById("detail-partno").textContent;
       const tmp = document.createElement("input");
@@ -1557,6 +1646,7 @@
       const drawer = document.getElementById("inspector-drawer");
       if (open) {
         drawer.classList.remove("translate-y-full");
+        renderPartsTable(true);
       } else {
         drawer.classList.add("translate-y-full");
       }
