@@ -2,1674 +2,246 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>JITOOL A1016 (20GA. 7/16" AUTO STAPLER) - 3D 모델 &amp; 분해도 뷰어</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <style>
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-    body {
-      font-family: 'Inter', 'Noto Sans KR', sans-serif;
-      background-color: #f2f4f7;
-      color: #0f172a;
-      margin: 0;
-      padding: 0;
-      overflow: hidden;
-      height: 100dvh;
-      width: 100vw;
-    }
-    .font-mono-code {
-      font-family: 'JetBrains Mono', monospace;
-    }
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 5px;
-      height: 5px;
-    }
-    ::-webkit-scrollbar-track {
-      background: rgba(15, 23, 42, 0.4);
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #475569;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #64748b;
-    }
-    /* 3D Floating Callout Badges */
-    .callout-pin {
-      position: absolute;
-      transform: translate(-50%, -50%);
-      min-width: 24px;
-      height: 24px;
-      padding: 0 5px;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.96);
-      color: #0f172a;
-      border: 1.5px solid #1e293b;
-      font-size: 11px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      user-select: none;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
-      transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
-      z-index: 15;
-    }
-    .callout-pin:hover {
-      transform: translate(-50%, -50%) scale(1.25);
-      background: #0284c7;
-      color: #ffffff;
-      border-color: #ffffff;
-      z-index: 30;
-    }
-    .callout-pin.active {
-      transform: translate(-50%, -50%) scale(1.38);
-      background: #ef4444;
-      color: #ffffff;
-      border: 2px solid #ffffff;
-      box-shadow: 0 0 14px rgba(239, 68, 68, 0.85);
-      z-index: 40;
-    }
-    .callout-pin.dimmed {
-      opacity: 0.15;
-      pointer-events: none;
-    }
-    /* Range Slider Styling */
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      background: transparent;
-    }
-    input[type="range"]::-webkit-slider-runnable-track {
-      height: 6px;
-      background: #cbd5e1;
-      border-radius: 999px;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 19px;
-      width: 19px;
-      border-radius: 50%;
-      background: #0284c7;
-      border: 2.5px solid #ffffff;
-      margin-top: -6.5px;
-      cursor: pointer;
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.35);
-    }
-    /* Mobile Drawer Transition */
-    #inspector-drawer {
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>JITOOL JS2228 — 3D CAD &amp; 부품 뷰어</title>
+  <link rel="stylesheet" href="./styles.css" />
 </head>
-<body class="flex flex-col select-none">
+<body>
+  <!-- Fullscreen 3D Viewport -->
+  <div id="viewer-canvas-wrap"></div>
 
-  <!-- Top Brand & Model Header (Compact single-row on mobile) -->
-  <header class="bg-slate-900 text-white border-b border-slate-800 px-2.5 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-1.5 sm:gap-2 z-40 shrink-0 shadow-md">
-    <div class="flex items-center gap-2 min-w-0">
-      <div class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-gradient-to-b from-red-600 to-amber-500 text-white font-black tracking-tighter text-xs sm:text-base shadow shrink-0">
-        JITOOL
-      </div>
-      <div class="min-w-0">
-        <div class="flex items-center gap-1.5">
-          <h1 class="text-xs sm:text-base md:text-lg font-extrabold text-white truncate">
-            A1016 <span class="text-sky-400 font-semibold text-[11px] sm:text-sm">(20GA. 7/16" AUTO STAPLER)</span>
-          </h1>
-          <span class="hidden xl:inline-block text-[11px] font-mono-code bg-slate-800 text-slate-300 px-2 py-0.5 rounded border border-slate-700">
-            EXPLODED &amp; 3D MANUAL (NO.1~71)
-          </span>
-        </div>
-        <p class="hidden sm:block text-[11px] text-slate-400 truncate">
-          부품 또는 번호(1~71)를 선택하면 품명(DESCRIPTION)과 품번(PART NO.)이 표시됩니다.
-        </p>
+  <!-- 3D Part Number Callout Leader Lines & Interactive Number Pins -->
+  <svg id="callout-lines" aria-hidden="true"></svg>
+  <div id="callout-layer" aria-label="3D 부품 번호 오버레이"></div>
+
+  <!-- Top Brand & Quick Actions Bar -->
+  <header class="top-bar">
+    <div class="brand-pill">
+      <div class="brand-logo">JITOOL</div>
+      <div class="brand-meta">
+        <h1>JS2228 <span class="desktop-title-ext">3D CAD 뷰어</span></h1>
+        <span>OD16mm 난방용 PB 파이프 고정용 에어 스테플러 · 공식 90종 BOM (2026.08.19)</span>
       </div>
     </div>
 
-    <!-- Right Header Controls -->
-    <div class="flex items-center gap-1 sm:gap-2 shrink-0">
-      <button id="btn-clean-ui" onclick="toggleCleanViewportMode()" class="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white flex items-center gap-1 transition shadow" title="화면 UI 숨기고 제품 전체만 보기">
-        <span id="clean-ui-label">UI 숨김</span>
-      </button>
-      <button id="btn-xray" onclick="toggleXrayMode()" class="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 flex items-center gap-1 transition" title="외장 반투명 내부 투시">
-        <span id="xray-indicator" class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-500"></span>
-        <span>투시</span>
-      </button>
-      <button id="btn-toggle-pins" onclick="toggleCallouts()" class="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 flex items-center gap-1 transition" title="번호 핀 켜기/끄기">
-        <span id="pin-indicator" class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-sky-400"></span>
-        <span>핀</span>
-      </button>
-      <button onclick="resetCameraView()" class="hidden sm:inline-block px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">
-        시점 초기화
-      </button>
-      <button onclick="exportStandaloneHtml()" class="hidden sm:inline-block px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shadow" title="HTML 파일로 저장">
-        HTML 저장
-      </button>
+    <div class="top-actions">
+      <button id="btn-callouts" class="btn active" title="3D 모델 위 부품 번호 표시/숨김 (클릭 시 부품리스트 이동)">🏷 번호 ON</button>
+      <button id="btn-studio" class="btn" title="배경 스튜디오 테마 전환">☀ 스튜디오</button>
+      <button id="btn-autorotate" class="btn" title="360° 자동 회전">⟳ 자동 회전</button>
+      <button id="btn-blueprint" class="btn" title="2D 원본 분해도 및 파트리스트">📐 2D 도면</button>
+      <button id="btn-toggle-drawer" class="btn active" title="부품 리스트 열기/닫기">📋 부품 리스트</button>
     </div>
   </header>
 
-  <!-- Main Workspace Container -->
-  <div class="relative flex-1 flex flex-col lg:flex-row overflow-hidden">
-
-    <!-- Light Studio 3D Viewport Area -->
-    <main class="relative flex-1 h-full bg-[radial-gradient(circle_at_50%_45%,_#ffffff_0%,_#eef1f5_62%,_#dfe4ec_100%)] overflow-hidden">
-      <!-- Three.js Canvas Mount -->
-      <div id="three-container" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
-
-      <!-- 2D Projected Number Callout Pins Overlay -->
-      <div id="callout-layer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
-
-      <!-- Top Floating Control Bar (Compact Single-Row Strips on Mobile) -->
-      <div id="viewport-hud-top" class="absolute top-2 left-2 right-2 sm:top-3 sm:left-3 sm:right-3 lg:right-4 flex flex-col gap-1.5 sm:gap-2 pointer-events-none z-20 transition-opacity duration-200">
-        <div class="flex items-center justify-between gap-1.5 overflow-x-auto no-scrollbar">
-
-          <!-- View State Presets -->
-          <div class="pointer-events-auto inline-flex rounded-lg sm:rounded-xl bg-white/90 backdrop-blur-md p-0.5 sm:p-1 border border-slate-300/90 shadow-sm shrink-0">
-            <button id="preset-asm" onclick="setExplosionTarget(0)" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-bold bg-slate-900 text-white transition">
-              조립도
-            </button>
-            <button id="preset-half" onclick="setExplosionTarget(0.5)" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-bold text-slate-600 hover:text-slate-950 transition">
-              반분해
-            </button>
-            <button id="preset-full" onclick="setExplosionTarget(1)" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-bold text-slate-600 hover:text-slate-950 transition">
-              완전분해
-            </button>
-          </div>
-
-          <!-- Interactive Manual Demo Toggles -->
-          <div class="pointer-events-auto flex items-center gap-1 bg-white/90 backdrop-blur-md p-0.5 sm:p-1 rounded-lg sm:rounded-xl border border-slate-300/90 shadow-sm shrink-0">
-            <button id="demo-mag-btn" onclick="toggleMagazineDemo()" class="px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition flex items-center gap-1">
-              <span>매거진 개방</span>
-            </button>
-            <button id="demo-trig-btn" onclick="triggerFireDemo()" class="px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition flex items-center gap-1">
-              <span>방아쇠 작동</span>
-            </button>
-            <button onclick="resetCameraView()" class="sm:hidden px-2 py-1 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-300 transition">
-              초기화
-            </button>
-          </div>
-        </div>
-
-        <!-- Smooth Explode Slider Bar (Compact on mobile) -->
-        <div class="pointer-events-auto bg-white/85 backdrop-blur-md border border-slate-300/80 rounded-lg sm:rounded-xl px-2.5 sm:px-3 py-1 sm:py-2 flex items-center gap-2 sm:gap-3 max-w-md shadow-sm">
-          <span class="text-[11px] sm:text-xs font-bold text-slate-700 whitespace-nowrap">분해</span>
-          <input id="explode-slider" type="range" min="0" max="100" value="0" oninput="onSliderInput(this.value)" class="w-full" />
-          <span id="explode-pct" class="text-[11px] sm:text-xs font-mono-code font-extrabold text-sky-700 w-9 sm:w-10 text-right">0%</span>
-        </div>
-
-        <!-- 3D Viewport Assembly Group Quick Bar: Single-Row Horizontal Scroll on Mobile -->
-        <div class="pointer-events-auto flex flex-nowrap md:flex-wrap items-center gap-1 sm:gap-1.5 bg-white/85 backdrop-blur-md border border-slate-300/80 rounded-lg sm:rounded-xl p-1 sm:p-1.5 w-full md:max-w-fit overflow-x-auto no-scrollbar shadow-sm">
-          <span class="hidden md:inline text-[11px] font-bold text-slate-500 px-1.5">어셈블리 그룹:</span>
-          <button onclick="setGroupFilter('ALL', true)" data-vgrp="ALL" class="vgrp-btn shrink-0 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[11px] font-bold bg-slate-900 text-white transition">
-            전체 (71)
-          </button>
-          <button onclick="setGroupFilter('CYLINDER', true)" data-vgrp="CYLINDER" class="vgrp-btn shrink-0 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[11px] font-semibold bg-slate-100 text-cyan-800 hover:bg-slate-200 border border-cyan-300 transition">
-            ● 실린더/피스톤
-          </button>
-          <button onclick="setGroupFilter('VALVE', true)" data-vgrp="VALVE" class="vgrp-btn shrink-0 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[11px] font-semibold bg-slate-100 text-amber-800 hover:bg-slate-200 border border-amber-300 transition">
-            ● 밸브/트리거
-          </button>
-          <button onclick="setGroupFilter('BODY', true)" data-vgrp="BODY" class="vgrp-btn shrink-0 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[11px] font-semibold bg-slate-100 text-emerald-800 hover:bg-slate-200 border border-emerald-300 transition">
-            ● 바디/배기
-          </button>
-          <button onclick="setGroupFilter('MAGAZINE', true)" data-vgrp="MAGAZINE" class="vgrp-btn shrink-0 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[11px] font-semibold bg-slate-100 text-purple-800 hover:bg-slate-200 border border-purple-300 transition">
-            ● 매거진/레버
-          </button>
-
-          <!-- Isolate Group Toggle -->
-          <button id="btn-isolate-group" onclick="toggleIsolateGroup()" class="hidden shrink-0 ml-0.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[11px] font-bold bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 transition">
-            선택 그룹만: OFF
-          </button>
-        </div>
+  <!-- Left Quick Control Dock (Slide-up Sheet on Mobile) -->
+  <aside id="left-dock" class="left-dock" aria-label="3D 제어 패널">
+    <div class="sheet-mobile-header">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-header-row">
+        <strong>3D 보기 · 작동 제어</strong>
+        <button id="btn-close-controls" class="hud-close" aria-label="닫기">✕</button>
       </div>
+    </div>
 
-      <!-- Bottom-Left Camera Angles & Touch Hint (Desktop & Tablet) -->
-      <div class="hidden sm:flex absolute bottom-4 left-4 items-center gap-2 z-20">
-        <div class="bg-white/90 backdrop-blur-md border border-slate-300 rounded-xl p-1 flex items-center gap-1 shadow-sm text-xs">
-          <button onclick="setCameraAngle('hero')" class="px-2.5 py-1 rounded-lg hover:bg-slate-200 text-slate-800 font-semibold transition">기본각도</button>
-          <button onclick="setCameraAngle('left')" class="px-2.5 py-1 rounded-lg hover:bg-slate-200 text-slate-800 font-semibold transition">좌측면</button>
-          <button onclick="setCameraAngle('right')" class="px-2.5 py-1 rounded-lg hover:bg-slate-200 text-slate-800 font-semibold transition">우측면</button>
-          <button onclick="setCameraAngle('front')" class="px-2.5 py-1 rounded-lg hover:bg-slate-200 text-slate-800 font-semibold transition">정면</button>
-        </div>
-        <span class="text-[11px] text-slate-600 bg-white/85 px-2.5 py-1.5 rounded-lg border border-slate-300 font-medium">
-          드래그: 회전 · 휠/핀치: 확대 · 부품 클릭: 상세정보
-        </span>
+    <!-- Display Modes & Exploded View -->
+    <section class="panel-card">
+      <div class="panel-title">
+        <span>보기 모드 &amp; 분해도</span>
+        <span class="badge-tag">CAD</span>
       </div>
-
-      <!-- Mobile Compact Bottom Drawer Launcher Bar (Slim 42px height) -->
-      <div id="mobile-bottom-bar" class="lg:hidden absolute bottom-2 left-2.5 right-2.5 z-20 h-[42px] flex items-center justify-between gap-2 bg-slate-900/95 backdrop-blur-md border border-slate-700 rounded-xl px-2.5 shadow-xl text-white transition-opacity duration-200" onclick="toggleMobileDrawer(true)">
-        <div class="flex items-center gap-2 min-w-0">
-          <span id="mob-pill-no" class="px-1.5 py-0.5 rounded bg-red-600 text-white font-extrabold text-xs shrink-0">45</span>
-          <span id="mob-pill-desc" class="text-xs font-bold text-white truncate">바디 (Body)</span>
-          <span id="mob-pill-partno" class="hidden xs:inline text-[10px] font-mono-code text-sky-400 truncate">· S71ALM-B-001</span>
+      <div class="mode-grid">
+        <button class="btn mode-btn active" data-mode="solid">외관</button>
+        <button class="btn mode-btn" data-mode="cutaway">내부 오픈</button>
+        <button class="btn mode-btn" data-mode="xray">X-Ray 투시</button>
+        <button class="btn mode-btn" data-mode="wireframe">와이어</button>
+      </div>
+      <div class="slider-row">
+        <div class="slider-header">
+          <span>3D 분해도</span>
+          <strong id="explode-val">0%</strong>
         </div>
-        <button class="px-2 py-1 rounded-lg bg-slate-800 text-[11px] font-bold text-sky-300 border border-slate-700 shrink-0">
-          부품 목록 (71개) 열기 ▲
+        <input id="explode-slider" type="range" min="0" max="100" value="0" />
+      </div>
+    </section>
+
+    <!-- Interactive Operation Simulation -->
+    <section class="panel-card">
+      <div class="panel-title">
+        <span>작동 시뮬레이션</span>
+        <span class="badge-tag">5~7.5kg/cm²</span>
+      </div>
+      <div class="sim-actions">
+        <button id="btn-fire" class="btn btn-primary">
+          <span>⚡ 타정 테스트</span>
+          <span id="staple-count" class="nail-badge">100/100</span>
         </button>
-      </div>
-    </main>
-
-    <!-- Right Side Drawer (Desktop) / Bottom Sheet (Mobile) -->
-    <aside id="inspector-drawer" class="fixed lg:static inset-x-0 bottom-0 h-[85dvh] lg:h-full w-full lg:w-[410px] xl:w-[440px] bg-slate-900 text-slate-100 border-t lg:border-t-0 lg:border-l border-slate-800 flex flex-col z-30 rounded-t-3xl lg:rounded-none shadow-2xl translate-y-full lg:translate-y-0">
-
-      <!-- Mobile Drawer Handle Bar -->
-      <div class="lg:hidden flex items-center justify-between px-4 pt-2 pb-1 border-b border-slate-800 shrink-0" onclick="toggleMobileDrawer(false)">
-        <span class="text-[11px] font-bold text-slate-400">전체 부품일람표 (1~71번 스크롤)</span>
-        <div class="w-10 h-1.5 rounded-full bg-slate-700"></div>
-        <button class="text-xs text-sky-400 hover:text-white font-bold px-2 py-0.5">3D 보기 ✕</button>
-      </div>
-
-      <!-- Selected Part Inspector Card (Compact on Mobile so 1~71 list gets maximum space) -->
-      <div class="p-2.5 sm:p-4 bg-slate-900 border-b border-slate-800 shrink-0">
-        <div class="hidden sm:flex items-center justify-between mb-2">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-red-400 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
-            선택된 부품 정보 (PART DETAIL)
-          </span>
-          <span id="detail-group-badge" class="text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded-md font-semibold">
-            바디 / 배기부 (No. 44 ~ 51)
-          </span>
-        </div>
-
-        <div class="flex items-center sm:items-start gap-2.5 sm:gap-3">
-          <!-- Large Part NO Badge -->
-          <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-gradient-to-br from-red-500 to-red-700 text-white flex flex-col items-center justify-center shrink-0 shadow-lg">
-            <span class="text-[9px] sm:text-[10px] font-extrabold leading-none opacity-85">NO.</span>
-            <span id="detail-no" class="text-lg sm:text-2xl font-black leading-tight">45</span>
-          </div>
-
-          <!-- DESCRIPTION, PART NO, QTY -->
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center justify-between gap-1">
-              <div id="detail-desc" class="text-sm sm:text-lg font-extrabold text-white leading-snug truncate">
-                바디 (Body)
-              </div>
-              <div class="flex items-center gap-1 shrink-0 sm:hidden">
-                <button onclick="navigatePart(-1)" class="px-2 py-1 rounded bg-slate-800 text-slate-200 text-[11px] font-bold">◀</button>
-                <button onclick="navigatePart(1)" class="px-2 py-1 rounded bg-slate-800 text-slate-200 text-[11px] font-bold">▶</button>
-              </div>
-            </div>
-
-            <div class="mt-1 sm:mt-2 flex items-center justify-between gap-2 bg-slate-950 border border-slate-800 rounded-lg sm:rounded-xl px-2.5 py-1.5 sm:px-3 sm:py-1.5">
-              <div class="min-w-0">
-                <div class="hidden sm:block text-[10px] text-slate-400">PART NO. (품번)</div>
-                <div id="detail-partno" class="text-xs sm:text-sm font-mono-code font-bold text-sky-400 truncate">S71ALM-B-001</div>
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <div class="text-right">
-                  <span class="text-[10px] text-slate-400 mr-1">QTY</span>
-                  <span id="detail-qty" class="text-xs sm:text-sm font-mono-code font-bold text-emerald-400">1</span>
-                </div>
-                <button onclick="copyCurrentPartNo()" class="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 text-[11px] sm:text-xs font-bold transition">
-                  복사
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Prev / Next & Camera Focus Row (Desktop) -->
-        <div class="hidden sm:flex mt-3 items-center justify-between gap-2 text-xs">
-          <button onclick="navigatePart(-1)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">
-            ◀ 이전 (NO.)
-          </button>
-          <span id="copy-feedback" class="text-emerald-400 font-semibold opacity-0 transition-opacity">
-            품번이 복사되었습니다!
-          </span>
-          <button onclick="navigatePart(1)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">
-            다음 (NO.) ▶
-          </button>
+        <div class="sim-row-2">
+          <button id="btn-mag" class="btn">📂 매거진 열기</button>
+          <button id="btn-pipe" class="btn">🟠 PB 파이프</button>
         </div>
       </div>
+    </section>
 
-      <!-- Group Filter Pills & Search -->
-      <div class="p-2.5 sm:p-3 bg-slate-950/70 border-b border-slate-800 flex flex-col gap-1.5 sm:gap-2 shrink-0">
-        <!-- Group Filter Tabs -->
-        <div class="flex items-center gap-1 overflow-x-auto pb-0.5 no-scrollbar">
-          <button onclick="setGroupFilter('ALL', false)" data-grp="ALL" class="grp-tab shrink-0 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-sky-500 text-slate-950 whitespace-nowrap transition">전체 (1~71)</button>
-          <button onclick="setGroupFilter('CYLINDER', false)" data-grp="CYLINDER" class="grp-tab shrink-0 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold bg-slate-800 text-cyan-300 hover:bg-slate-700 whitespace-nowrap transition">실린더/피스톤</button>
-          <button onclick="setGroupFilter('VALVE', false)" data-grp="VALVE" class="grp-tab shrink-0 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold bg-slate-800 text-amber-300 hover:bg-slate-700 whitespace-nowrap transition">밸브/트리거</button>
-          <button onclick="setGroupFilter('BODY', false)" data-grp="BODY" class="grp-tab shrink-0 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold bg-slate-800 text-emerald-300 hover:bg-slate-700 whitespace-nowrap transition">바디/배기</button>
-          <button onclick="setGroupFilter('MAGAZINE', false)" data-grp="MAGAZINE" class="grp-tab shrink-0 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold bg-slate-800 text-purple-300 hover:bg-slate-700 whitespace-nowrap transition">매거진/레버</button>
-        </div>
-
-        <!-- Search Input + Quick Top/Bottom Scroll Jumpers -->
-        <div class="flex items-center gap-1.5">
-          <div class="relative flex-1">
-            <input
-              id="search-input"
-              type="text"
-              placeholder="번호(1~71), 품명, 품번 검색..."
-              oninput="renderPartsTable(false)"
-              class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 sm:py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-400"
-            />
-            <button id="search-clear" onclick="clearSearchInput()" class="hidden absolute right-2.5 top-1.5 sm:top-2 text-xs text-slate-400 hover:text-white">✕</button>
-          </div>
-          <button onclick="scrollPartsList('top')" class="px-2 py-1.5 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-300 border border-slate-700 shrink-0" title="1번 맨위로">
-            1번▲
-          </button>
-          <button onclick="scrollPartsList('bottom')" class="px-2 py-1.5 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-300 border border-slate-700 shrink-0" title="71번 맨아래로">
-            71번▼
-          </button>
-        </div>
-        <span id="group-summary-text" class="hidden">전체 71개 부품</span>
+    <!-- Camera Presets -->
+    <section class="panel-card">
+      <div class="panel-title">
+        <span>카메라 시점</span>
+        <button id="btn-reset-cam" class="mini-link">초기화</button>
       </div>
+      <div class="cam-grid">
+        <button class="btn cam-btn active" data-cam="iso">3/4 뷰</button>
+        <button class="btn cam-btn" data-cam="front">좌측면</button>
+        <button class="btn cam-btn" data-cam="back">우측면</button>
+        <button class="btn cam-btn" data-cam="nose">아치 노즈</button>
+        <button class="btn cam-btn" data-cam="top">상단뷰</button>
+        <button class="btn cam-btn" data-cam="rear">에어플러그</button>
+      </div>
+    </section>
+  </aside>
 
-      <!-- Complete 71-Item Parts Table - Smooth Touch Scroll from 1 to 71 -->
-      <div id="parts-scroll-container" class="flex-1 overflow-y-auto overscroll-contain touch-pan-y pb-6">
-        <table class="w-full text-left border-collapse text-xs">
-          <thead class="bg-slate-950 sticky top-0 z-10 text-slate-400 border-b border-slate-800">
-            <tr>
-              <th class="py-2 px-2.5 text-center w-12 font-bold">NO.</th>
-              <th class="py-2 px-2 font-bold">DESCRIPTION (1~71)</th>
-              <th class="py-2 px-2 font-bold">PART NO.</th>
-              <th class="py-2 px-2.5 text-center w-11 font-bold">QTY</th>
-            </tr>
-          </thead>
-          <tbody id="parts-tbody" class="divide-y divide-slate-800/60">
-            <!-- Populated dynamically -->
-          </tbody>
+  <!-- Right BOM & Specs Drawer (Closed by Default on Mobile) -->
+  <aside id="right-drawer" class="right-drawer" aria-label="부품 리스트 및 제품 제원">
+    <div class="sheet-mobile-header">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-header-row">
+        <strong>JS2228 공식 파트리스트 · 제원</strong>
+        <button id="btn-close-bom" class="hud-close" aria-label="닫기">✕</button>
+      </div>
+    </div>
+
+    <div class="drawer-tabs">
+      <button class="drawer-tab active" data-tab="bom">부품 리스트 (90)</button>
+      <button class="drawer-tab" data-tab="specs">제품 제원</button>
+    </div>
+
+    <!-- Tab 1: Official 90-Part BOM -->
+    <div id="tab-bom" class="drawer-body">
+      <input id="bom-search" class="search-box" type="search" placeholder="부품번호, 부품명, 파트코드 검색 (예: 56, 뎁스, JS2228)" />
+      <div id="group-chips" class="group-chips"></div>
+      <div id="bom-list" class="bom-list"></div>
+    </div>
+
+    <!-- Tab 2: Specs & PB Pipe Staple Diagram -->
+    <div id="tab-specs" class="drawer-body" style="display:none;">
+      <div class="spec-card">
+        <h3>JITOOL JS2228 주요 제원</h3>
+        <table class="spec-table">
+          <tr><td>모델명</td><td>JS2228</td></tr>
+          <tr><td>구동 방식</td><td>압축공기식 (Pneumatic)</td></tr>
+          <tr><td>적용 배관</td><td>OD16mm 난방용 PB 파이프</td></tr>
+          <tr><td>스테플 규격</td><td>22mm 크라운 × 28mm 다리</td></tr>
+          <tr><td>사용 공기압</td><td>5.0 ~ 7.5 kg/cm²</td></tr>
+          <tr><td>장전 용량</td><td>100 Staples (탑 로딩)</td></tr>
+          <tr><td>깊이 조절</td><td>뎁스 다이얼 (#46) 탑재</td></tr>
+          <tr><td>안전 장치</td><td>콘텍트 풋 + 세이프티 바</td></tr>
+          <tr><td>도면 개정일</td><td>2026.08.19</td></tr>
         </table>
       </div>
-    </aside>
+
+      <div class="spec-card">
+        <h3>OD16mm PB 파이프 고정 단면 구조</h3>
+        <div class="pipe-diagram-box">
+          <svg viewBox="0 0 260 128" width="100%" aria-label="22mm 스테플과 OD16mm PB 파이프 단면">
+            <!-- Insulation Floor Base -->
+            <rect x="16" y="84" width="228" height="32" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
+            <text x="130" y="104" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700">난방 단열재 (XPS / 아이소핑크)</text>
+            <!-- Wide 22mm Crown Staple Straddling Pipe -->
+            <path d="M 86 108 L 86 38 L 174 38 L 174 108" fill="none" stroke="#e2e8f0" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+            <!-- OD16mm PB Pipe Circle -->
+            <circle cx="130" cy="64" r="20" fill="#e7e2d5" stroke="#cbd5e1" stroke-width="2"/>
+            <circle cx="130" cy="64" r="13" fill="#0f172a"/>
+            <path d="M 118 52 A 17 17 0 0 1 142 52" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+            <text x="130" y="67" text-anchor="middle" fill="#f8fafc" font-size="8.5" font-weight="800">Ø16</text>
+            <!-- Dimension Lines -->
+            <line x1="86" y1="22" x2="174" y2="22" stroke="#38bdf8" stroke-width="1.2"/>
+            <line x1="86" y1="17" x2="86" y2="27" stroke="#38bdf8" stroke-width="1.2"/>
+            <line x1="174" y1="17" x2="174" y2="27" stroke="#38bdf8" stroke-width="1.2"/>
+            <text x="130" y="16" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="800">크라운 폭 22mm</text>
+            <line x1="194" y1="38" x2="194" y2="108" stroke="#f87171" stroke-width="1.2"/>
+            <line x1="189" y1="38" x2="199" y2="38" stroke="#f87171" stroke-width="1.2"/>
+            <line x1="189" y1="108" x2="199" y2="108" stroke="#f87171" stroke-width="1.2"/>
+            <text x="225" y="76" text-anchor="middle" fill="#f87171" font-size="10" font-weight="800">28mm</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="spec-card">
+        <h3>주요 적용 분야</h3>
+        <ul class="app-list">
+          <li>바닥 난방용 OD16mm PB 파이프 단열재 고속 고정</li>
+          <li>수동 U클립 대비 작업 속도 대폭 향상</li>
+          <li>아치형 전용 노즈로 배관 파손 없는 정밀 중앙 정렬</li>
+          <li>뎁스 다이얼 조절로 파이프 압착 방지</li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Floating Selected Part Inspector HUD -->
+  <div id="inspector-hud" class="inspector-hud" role="status">
+    <div class="hud-top">
+      <div>
+        <span id="hud-group" class="hud-group-tag">그룹</span>
+        <h2 id="hud-title" class="hud-title">부품명</h2>
+      </div>
+      <button id="hud-close" class="hud-close" aria-label="닫기">✕</button>
+    </div>
+    <div id="hud-codes" class="hud-codes">PART NO.</div>
+    <p id="hud-desc" class="hud-desc">설명</p>
   </div>
 
-  <script>
-    // =========================================================================
-    // 1. COMPLETE 71-ITEM PARTS LIST (JITOOL A1016 - 20GA. 7/16" AUTO STAPLER)
-    // =========================================================================
-    const A1016_PARTS = [
-      // Group 1: 실린더 / 피스톤부 (No. 1 ~ 11)
-      { no: 1,  desc: "캡 (Cap)", partNo: "S71ALM-C-001", qty: 1, group: "CYLINDER" },
-      { no: 2,  desc: "오링 (O-Ring)", partNo: "S71ALM-C-002", qty: 1, group: "CYLINDER" },
-      { no: 3,  desc: "스토퍼 실 (Stopper Seal)", partNo: "S71ALM-A-008", qty: 1, group: "CYLINDER" },
-      { no: 4,  desc: "칼라 (Collar)", partNo: "S71ALM-A-004", qty: 1, group: "CYLINDER" },
-      { no: 5,  desc: "피스톤 세트 (Piston Set)", partNo: "A1016-P-P001", qty: 1, group: "CYLINDER" },
-      { no: 6,  desc: "피스톤 오링 (Piston O-Ring)", partNo: "S8016-P-003", qty: 1, group: "CYLINDER" },
-      { no: 7,  desc: "피스톤 어셈블리 (Piston Assembly)", partNo: "A1016-P-P002", qty: 1, group: "CYLINDER" },
-      { no: 8,  desc: "실린더 (Cylinder)", partNo: "S71ALM-A-001", qty: 1, group: "CYLINDER" },
-      { no: 9,  desc: "오링 (O-Ring)", partNo: "S71ALM-A-005", qty: 1, group: "CYLINDER" },
-      { no: 10, desc: "서플라이 홀 실 (Supply Hole Seal)", partNo: "S71ALM-A-006", qty: 1, group: "CYLINDER" },
-      { no: 11, desc: "범퍼 (Bumper)", partNo: "S71ALM-A-003", qty: 1, group: "CYLINDER" },
-
-      // Group 2: 밸브 / 트리거부 (No. 12 ~ 43)
-      { no: 12, desc: "밸브 헤드 A (Valve Head A)", partNo: "S71ALM-V-001", qty: 1, group: "VALVE" },
-      { no: 13, desc: "오링 / 밸브 헤드 A 오링(하)", partNo: "S71ALM-V-012", qty: 1, group: "VALVE" },
-      { no: 14, desc: "오링 / 밸브 헤드 A 오링(중)", partNo: "S71ALM-V-011", qty: 1, group: "VALVE" },
-      { no: 15, desc: "오링 / 밸브 헤드 A 오링(상)", partNo: "S71ALM-V-010", qty: 3, group: "VALVE" },
-      { no: 16, desc: "밸브 플런저 A 실 (Valve Plunger A Seal)", partNo: "S71ALM-V-023", qty: 1, group: "VALVE" },
-      { no: 17, desc: "밸브 플런저 A (Valve Plunger A)", partNo: "S71ALM-V-003", qty: 1, group: "VALVE" },
-      { no: 18, desc: "오링 / 밸브 플런저 A 오링(하)", partNo: "S71ALM-V-014", qty: 2, group: "VALVE" },
-      { no: 19, desc: "오링 / 밸브 플런저 A 오링(중)", partNo: "S71ALM-V-013", qty: 1, group: "VALVE" },
-      { no: 20, desc: "밸브 오링(상) (Valve O-Ring Upper)", partNo: "S8016-V-004", qty: 1, group: "VALVE" },
-      { no: 21, desc: "밸브 플런저 A 범퍼 (Valve Plunger A Bumper)", partNo: "S71ALM-V-024", qty: 1, group: "VALVE" },
-      { no: 22, desc: "밸브 헤드 B (Valve Head B)", partNo: "S71ALM-V-002", qty: 1, group: "VALVE" },
-      { no: 23, desc: "밸브 플런저 B (Valve Plunger B)", partNo: "S71ALM-V-004", qty: 1, group: "VALVE" },
-      { no: 24, desc: "오링 / 밸브 플런저 B 오링(하)", partNo: "S71ALM-V-016", qty: 1, group: "VALVE" },
-      { no: 25, desc: "오링 / 밸브 플런저 B 오링(중)", partNo: "S71ALM-V-015", qty: 2, group: "VALVE" },
-      { no: 26, desc: "밸브 스템 C (Valve Stem C)", partNo: "S71ALM-V-008", qty: 1, group: "VALVE" },
-      { no: 27, desc: "오링 / 밸브 스템 C 오링", partNo: "S71ALM-V-018", qty: 1, group: "VALVE" },
-      { no: 28, desc: "오링 / 밸브 스템 B 오링", partNo: "S71ALM-V-017", qty: 2, group: "VALVE" },
-      { no: 29, desc: "밸브 스템 스프링 (Valve Stem Spring)", partNo: "S71ALM-V-027", qty: 1, group: "VALVE" },
-      { no: 30, desc: "밸브 스템 A (Valve Stem A)", partNo: "S71ALM-V-006", qty: 1, group: "VALVE" },
-      { no: 31, desc: "오링 / 밸브 스템 A 오링", partNo: "S71ALM-V-019", qty: 2, group: "VALVE" },
-      { no: 32, desc: "밸브 스템 플런저 (Valve Stem Plunger)", partNo: "S71ALM-V-005", qty: 1, group: "VALVE" },
-      { no: 33, desc: "오링 / 밸브 스템 플런저 오링(중)", partNo: "S71ALM-V-021", qty: 2, group: "VALVE" },
-      { no: 34, desc: "밸브 스템 B (Valve Stem B)", partNo: "S71ALM-V-007", qty: 1, group: "VALVE" },
-      { no: 35, desc: "오링 / 밸브 스템 플런저 오링(상)", partNo: "S71ALM-V-020", qty: 2, group: "VALVE" },
-      { no: 36, desc: "오링 / 밸브 하우징 오링", partNo: "S71ALM-V-028", qty: 1, group: "VALVE" },
-      { no: 37, desc: "밸브 하우징 (Valve Housing)", partNo: "S71ALM-V-025", qty: 1, group: "VALVE" },
-      { no: 38, desc: "오링 / 피딩 라인 홀 실", partNo: "S71ALM-V-022", qty: 2, group: "VALVE" },
-      { no: 39, desc: "스피드 컨트롤러 (Speed Controller)", partNo: "S71ALM-V-009", qty: 1, group: "VALVE" },
-      { no: 40, desc: "볼트 (M4x10L)", partNo: "Z-04-100", qty: 5, group: "VALVE" },
-      { no: 41, desc: "핀 스토퍼 오링 (Pin Stopper O-Ring)", partNo: "CT64-M-008", qty: 2, group: "VALVE" },
-      { no: 42, desc: "겉방아쇠 세트 (Outer Trigger Set)", partNo: "S71ALM-T-P201", qty: 1, group: "VALVE" },
-      { no: 43, desc: "클릭 레버 핀 (Click Lever Pin)", partNo: "1013-L-003", qty: 1, group: "VALVE" },
-
-      // Group 3: 바디 / 배기부 (No. 44 ~ 51)
-      { no: 44, desc: "그립 (Grip)", partNo: "1013-B-004", qty: 1, group: "BODY" },
-      { no: 45, desc: "바디 (Body)", partNo: "S71ALM-B-001", qty: 1, group: "BODY" },
-      { no: 46, desc: "엔드 캡 오링 (End Cap O-Ring)", partNo: "S71ALM-B-003", qty: 1, group: "BODY" },
-      { no: 47, desc: "엔드 캡 (End Cap)", partNo: "S71ALM-B-002", qty: 1, group: "BODY" },
-      { no: 48, desc: "플러그 캡 (Plug Cap)", partNo: "CT64-B-006", qty: 1, group: "BODY" },
-      { no: 49, desc: "에어 플러그 (Air Plug)", partNo: "CT64-B-005", qty: 1, group: "BODY" },
-      { no: 50, desc: "배기 커버 (Exhaust Cover)", partNo: "S71ALM-B-008", qty: 1, group: "BODY" },
-      { no: 51, desc: "소음기 (Muffler)", partNo: "S71ALM-B-007", qty: 1, group: "BODY" },
-
-      // Group 4: 매거진 / 레버부 (No. 52 ~ 71)
-      { no: 52, desc: "클릭 레버 A (Click Lever A)", partNo: "S71ALM-L-003", qty: 1, group: "MAGAZINE" },
-      { no: 53, desc: "롤핀 (Roll Pin)", partNo: "R-30-120", qty: 2, group: "MAGAZINE" },
-      { no: 54, desc: "핀 리테이너 (Pin Retainer)", partNo: "JCN55-G-008", qty: 1, group: "MAGAZINE" },
-      { no: 55, desc: "클릭 레버 스프링 (Click Lever Spring)", partNo: "S71ALM-L-004", qty: 1, group: "MAGAZINE" },
-      { no: 56, desc: "클릭 레버 (Click Lever)", partNo: "S80A-L-002", qty: 1, group: "MAGAZINE" },
-      { no: 57, desc: "클릭 레버 핀 (Click Lever Pin)", partNo: "S71ALM-L-005", qty: 1, group: "MAGAZINE" },
-      { no: 58, desc: "스페이서 (Spacer)", partNo: "S71ALM-G-002", qty: 1, group: "MAGAZINE" },
-      { no: 59, desc: "드라이버 가이드 (Driver Guide)", partNo: "A1016-G-001", qty: 1, group: "MAGAZINE" },
-      { no: 60, desc: "볼트 (M4x20L)", partNo: "ZN-04-200", qty: 2, group: "MAGAZINE" },
-      { no: 61, desc: "볼트 (M4x16L)", partNo: "ZN-04-160", qty: 3, group: "MAGAZINE" },
-      { no: 62, desc: "매거진 조인트 (Magazine Joint)", partNo: "S71ALM-M-016", qty: 1, group: "MAGAZINE" },
-      { no: 63, desc: "매거진 A (Magazine A)", partNo: "A1016-M-001", qty: 1, group: "MAGAZINE" },
-      { no: 64, desc: "접시머리 볼트 (Flat Head Bolt)", partNo: "ZD-04-120", qty: 1, group: "MAGAZINE" },
-      { no: 65, desc: "푸셔 스프링 (Pusher Spring)", partNo: "S8016-M-004", qty: 1, group: "MAGAZINE" },
-      { no: 66, desc: "푸셔 (Pusher)", partNo: "A1016-M-003", qty: 1, group: "MAGAZINE" },
-      { no: 67, desc: "롤러 핀 (Roller Pin)", partNo: "A1016-M-013", qty: 1, group: "MAGAZINE" },
-      { no: 68, desc: "롤러 (Roller)", partNo: "S71ALM-M-018", qty: 1, group: "MAGAZINE" },
-      { no: 69, desc: "매거진 B 세트 (Magazine B Set)", partNo: "A1016-M-P002", qty: 1, group: "MAGAZINE" },
-      { no: 70, desc: "클릭 레버 B (Click Lever B)", partNo: "S8016-L-005", qty: 1, group: "MAGAZINE" },
-      { no: 71, desc: "클릭 레버 B 핀 (Click Lever B Pin)", partNo: "S8016-L-007", qty: 1, group: "MAGAZINE" }
-    ];
-
-    const GROUP_META = {
-      ALL:      { label: "전체 어셈블리", range: "No. 1 ~ 71", count: 71, badgeClass: "bg-sky-500/20 text-sky-300 border-sky-500/40" },
-      CYLINDER: { label: "실린더 / 피스톤부", range: "No. 1 ~ 11", count: 11, badgeClass: "bg-cyan-500/20 text-cyan-300 border-cyan-500/40" },
-      VALVE:    { label: "밸브 / 트리거부", range: "No. 12 ~ 43", count: 32, badgeClass: "bg-amber-500/20 text-amber-300 border-amber-500/40" },
-      BODY:     { label: "바디 / 배기부", range: "No. 44 ~ 51", count: 8,  badgeClass: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40" },
-      MAGAZINE: { label: "매거진 / 레버부", range: "No. 52 ~ 71", count: 20, badgeClass: "bg-purple-500/20 text-purple-300 border-purple-500/40" }
-    };
-
-    // =========================================================================
-    // 2. APPLICATION STATE & PROCEDURAL TEXTURE GENERATORS
-    // =========================================================================
-    let selectedNo = 45;
-    let activeGroupFilter = "ALL";
-    let isolateSelectedGroup = false;
-    let xrayBodyMode = false;
-    let showCalloutPins = true;
-    let isCleanViewport = false;
-    let currentExplosion = 0.0;
-    let targetExplosion = 0.0;
-
-    // Interactive Manual Demo States
-    let isMagazineOpen = false;
-    let magSlideProgress = 0;
-    let triggerPulse = 0;
-
-    // Three.js Core
-    let scene, camera, renderer, controls, assemblyRoot;
-    const partRegistry = {}; // { [no]: { groupObj, asmPos, expPos, pinEl } }
-    const raycaster = new THREE.Raycaster();
-    const pointerNDC = new THREE.Vector2();
-
-    // Procedural Studio Reflection Environment Map
-    function createStudioEnvMap(rendererInstance) {
-      const pmrem = new THREE.PMREMGenerator(rendererInstance);
-      const envScene = new THREE.Scene();
-      envScene.background = new THREE.Color(0xdce2ea);
-
-      const topPanel = new THREE.Mesh(
-        new THREE.PlaneGeometry(32, 32),
-        new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
-      );
-      topPanel.rotation.x = Math.PI / 2;
-      topPanel.position.y = 14;
-      envScene.add(topPanel);
-
-      const frontPanel = new THREE.Mesh(
-        new THREE.PlaneGeometry(24, 16),
-        new THREE.MeshBasicMaterial({ color: 0xf8fafc, side: THREE.DoubleSide })
-      );
-      frontPanel.position.set(-10, 6, 14);
-      frontPanel.lookAt(0, 0, 0);
-      envScene.add(frontPanel);
-
-      const envRT = pmrem.fromScene(envScene, 0.04);
-      pmrem.dispose();
-      return envRT.texture;
-    }
-
-    // Procedural Canvas Texture: Vertical Black "JITOOL" Badge
-    function createJitoolSideBadgeTexture() {
-      const canvas = document.createElement("canvas");
-      canvas.width = 256;
-      canvas.height = 1024;
-      const ctx = canvas.getContext("2d");
-
-      // Brushed dark metallic plate background
-      ctx.fillStyle = "#11161d";
-      ctx.fillRect(0, 0, 256, 1024);
-
-      // Silver inner border
-      ctx.strokeStyle = "#cbd5e1";
-      ctx.lineWidth = 10;
-      ctx.strokeRect(14, 14, 228, 996);
-
-      // Vertical JITOOL typography
-      ctx.save();
-      ctx.translate(128, 512);
-      ctx.rotate(-Math.PI / 2);
-      ctx.fillStyle = "#e2e8f0";
-      ctx.font = "900 165px 'Inter', sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("JITOOL", 0, 6);
-      ctx.restore();
-
-      const tex = new THREE.CanvasTexture(canvas);
-      tex.anisotropy = 4;
-      return tex;
-    }
-
-    // Procedural Canvas Texture: Magazine Top Spec Label
-    function createMagazineSpecTexture() {
-      const canvas = document.createElement("canvas");
-      canvas.width = 1024;
-      canvas.height = 160;
-      const ctx = canvas.getContext("2d");
-
-      ctx.fillStyle = "#0f172a";
-      ctx.fillRect(0, 0, 1024, 160);
-
-      ctx.strokeStyle = "#94a3b8";
-      ctx.lineWidth = 4;
-      ctx.strokeRect(8, 8, 1008, 144);
-
-      ctx.fillStyle = "#f1f5f9";
-      ctx.font = "700 26px 'Inter', sans-serif";
-      ctx.fillText('FASTENERS: 20GA. 7/16" CROWN  6mm-16mm (1/4"-5/8")', 32, 54);
-      ctx.fillText("OPERATING PRESSURE: 70-100 PSI (5-7 kgf/cm²)", 32, 98);
-
-      ctx.fillStyle = "#38bdf8";
-      ctx.font = "800 30px 'Inter', sans-serif";
-      ctx.fillText("MODEL: A1016   |   JITOOL", 32, 138);
-
-      const tex = new THREE.CanvasTexture(canvas);
-      tex.anisotropy = 4;
-      return tex;
-    }
-
-    // Procedural Canvas Texture: Rear "OIL" Stamp & Warning Sticker
-    function createOilStampTexture() {
-      const canvas = document.createElement("canvas");
-      canvas.width = 256;
-      canvas.height = 256;
-      const ctx = canvas.getContext("2d");
-
-      ctx.fillStyle = "#d1d5db";
-      ctx.fillRect(0, 0, 256, 256);
-
-      ctx.strokeStyle = "#4b5563";
-      ctx.lineWidth = 8;
-      ctx.strokeRect(48, 36, 160, 110);
-
-      ctx.fillStyle = "#374151";
-      ctx.font = "900 54px 'Inter', sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("OIL", 128, 110);
-
-      // Down arrow toward air plug
-      ctx.beginPath();
-      ctx.moveTo(128, 225);
-      ctx.lineTo(95, 180);
-      ctx.lineTo(114, 180);
-      ctx.lineTo(114, 155);
-      ctx.lineTo(142, 155);
-      ctx.lineTo(142, 180);
-      ctx.lineTo(161, 180);
-      ctx.closePath();
-      ctx.fill();
-
-      const tex = new THREE.CanvasTexture(canvas);
-      return tex;
-    }
-
-    // Procedural Bump Texture for Textured Black Rubber Grip
-    function createRubberGripBump() {
-      const canvas = document.createElement("canvas");
-      canvas.width = 256;
-      canvas.height = 256;
-      const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#808080";
-      ctx.fillRect(0, 0, 256, 256);
-      for (let i = 0; i < 6500; i++) {
-        const v = 105 + Math.floor(Math.random() * 50);
-        ctx.fillStyle = `rgb(${v},${v},${v})`;
-        ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
-      }
-      const tex = new THREE.CanvasTexture(canvas);
-      tex.wrapS = THREE.RepeatWrapping;
-      tex.wrapT = THREE.RepeatWrapping;
-      tex.repeat.set(4, 4);
-      return tex;
-    }
-
-    // =========================================================================
-    // 3. THREE.JS INITIALIZATION & HIGH-DETAIL PROCEDURAL A1016 MODEL
-    // =========================================================================
-    function initThreeViewer() {
-      const container = document.getElementById("three-container");
-      const w = container.clientWidth;
-      const h = container.clientHeight;
-      const isMobile = w < 768;
-
-      scene = new THREE.Scene();
-
-      camera = new THREE.PerspectiveCamera(isMobile ? 42 : 35, w / h, 0.1, 100);
-      if (isMobile) {
-        camera.position.set(-7.2, 4.1, 10.6);
-      } else {
-        camera.position.set(-5.8, 3.4, 8.6);
-      }
-
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      renderer.setSize(w, h);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.08;
-      container.appendChild(renderer.domElement);
-
-      // Studio reflection environment
-      scene.environment = createStudioEnvMap(renderer);
-
-      // OrbitControls (Touch & Mouse)
-      controls = new THREE.OrbitControls(camera, renderer.domElement);
-      controls.enableDamping = true;
-      controls.dampingFactor = 0.07;
-      controls.target.set(0.0, isMobile ? -0.25 : -0.15, 0);
-      controls.minDistance = 3.5;
-      controls.maxDistance = 26;
-      controls.update();
-
-      // Studio Lighting Setup
-      const hemiLight = new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 0.9);
-      scene.add(hemiLight);
-
-      const keyLight = new THREE.DirectionalLight(0xffffff, 1.3);
-      keyLight.position.set(-6, 12, 10);
-      keyLight.castShadow = true;
-      keyLight.shadow.mapSize.width = 1024;
-      keyLight.shadow.mapSize.height = 1024;
-      scene.add(keyLight);
-
-      const rimLight = new THREE.DirectionalLight(0xe0f2fe, 0.55);
-      rimLight.position.set(10, 4, -8);
-      scene.add(rimLight);
-
-      const bottomFill = new THREE.DirectionalLight(0xf1f5f9, 0.45);
-      bottomFill.position.set(0, -10, 4);
-      scene.add(bottomFill);
-
-      // Subtle Studio Floor Shadow Receiver
-      const floorGeo = new THREE.PlaneGeometry(34, 34);
-      const floorMat = new THREE.ShadowMaterial({ opacity: 0.16 });
-      const floor = new THREE.Mesh(floorGeo, floorMat);
-      floor.rotation.x = -Math.PI / 2;
-      floor.position.y = -2.28;
-      floor.receiveShadow = true;
-      scene.add(floor);
-
-      assemblyRoot = new THREE.Group();
-      scene.add(assemblyRoot);
-
-      buildDetailedStaplerModel();
-      buildFloatingCalloutPins();
-      setupMeshClickSelection(container);
-
-      window.addEventListener("resize", handleResize);
-      selectPart(45, false);
-    }
-
-    // Material Library matching JITOOL A1016 Render
-    const gripBump = createRubberGripBump();
-    function createMaterial(kind) {
-      switch (kind) {
-        case "castSilver": // Silver cast aluminum body (#45)
-          return new THREE.MeshStandardMaterial({
-            color: 0xd4d9df,
-            metalness: 0.72,
-            roughness: 0.34
-          });
-        case "matteBlack": // Matte black top cap (#1), driver guide (#59), end cap (#47)
-          return new THREE.MeshStandardMaterial({
-            color: 0x181c22,
-            metalness: 0.35,
-            roughness: 0.45
-          });
-        case "rubberGrip": // Ergonomic black textured rubber grip (#44)
-          return new THREE.MeshStandardMaterial({
-            color: 0x16191e,
-            metalness: 0.05,
-            roughness: 0.85,
-            bumpMap: gripBump,
-            bumpScale: 0.015
-          });
-        case "gunmetal": // Dark anodized magazine rail (#63, #69)
-          return new THREE.MeshStandardMaterial({
-            color: 0x262c35,
-            metalness: 0.78,
-            roughness: 0.3
-          });
-        case "chrome": // Silver metallic air plug (#49), piston (#7), bolts (#40, #60, #61)
-          return new THREE.MeshStandardMaterial({
-            color: 0xe2e8f0,
-            metalness: 0.9,
-            roughness: 0.2
-          });
-        case "brass": // Internal valve heads & plungers (#12, #17, #22, #39)
-          return new THREE.MeshStandardMaterial({
-            color: 0xd97706,
-            metalness: 0.8,
-            roughness: 0.28
-          });
-        case "oring": // Rubber O-rings & seals
-          return new THREE.MeshStandardMaterial({
-            color: 0x0f172a,
-            metalness: 0.05,
-            roughness: 0.7
-          });
-        default:
-          return new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.6, roughness: 0.35 });
-      }
-    }
-
-    function registerPartMesh(no, obj, asmPos, expPos) {
-      obj.traverse((child) => {
-        child.userData.partNo = no;
-        if (child.isMesh) {
-          child.castShadow = true;
-          child.receiveShadow = true;
-        }
-      });
-      assemblyRoot.add(obj);
-      partRegistry[no] = {
-        obj,
-        asmPos: new THREE.Vector3(...asmPos),
-        expPos: new THREE.Vector3(...expPos),
-        pinEl: null
-      };
-    }
-
-    function buildDetailedStaplerModel() {
-      const fx = -2.25; // Front cylinder vertical axis X
-
-      // =======================================================================
-      // A. CYLINDER & PISTON STACK (NO. 1 ~ 11)
-      // =======================================================================
-      // 1: Matte Black Top Cylinder Cap with machined top grooves
-      const cap1 = new THREE.Group();
-      const capMain = new THREE.Mesh(new THREE.CylinderGeometry(0.67, 0.71, 0.38, 36), createMaterial("matteBlack"));
-      const capDome = new THREE.Mesh(new THREE.SphereGeometry(0.67, 36, 16, 0, Math.PI * 2, 0, Math.PI * 0.28), createMaterial("matteBlack"));
-      capDome.position.y = -0.25;
-      const capGrooveL = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.12, 0.22), createMaterial("gunmetal"));
-      capGrooveL.position.set(0, 0.14, 0.56);
-      const capGrooveR = capGrooveL.clone();
-      capGrooveR.position.set(0, 0.14, -0.56);
-      cap1.add(capMain, capDome, capGrooveL, capGrooveR);
-      registerPartMesh(1, cap1, [fx, 1.56, 0], [-4.85, 3.35, 0]);
-
-      // 2: Cap O-Ring
-      const ring2 = new THREE.Mesh(new THREE.TorusGeometry(0.63, 0.04, 12, 36), createMaterial("oring"));
-      ring2.rotation.x = Math.PI / 2;
-      registerPartMesh(2, ring2, [fx, 1.35, 0], [-4.85, 2.8, 0]);
-
-      // 3: Stopper Seal
-      const seal3 = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.24, 24), createMaterial("oring"));
-      registerPartMesh(3, seal3, [fx, 1.24, 0], [-4.85, 2.3, 0]);
-
-      // 4: Collar
-      const collar4 = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.22, 24), createMaterial("chrome"));
-      registerPartMesh(4, collar4, [fx, 1.05, 0], [-4.85, 1.8, 0]);
-
-      // 5: Piston Set (indicator ring)
-      const set5 = new THREE.Mesh(new THREE.TorusGeometry(0.44, 0.025, 10, 32), createMaterial("brass"));
-      set5.rotation.x = Math.PI / 2;
-      registerPartMesh(5, set5, [fx, 0.85, 0], [-5.45, 1.15, 0]);
-
-      // 6: Piston O-Ring
-      const ring6 = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.04, 12, 32), createMaterial("oring"));
-      ring6.rotation.x = Math.PI / 2;
-      registerPartMesh(6, ring6, [fx, 0.85, 0], [-4.85, 1.3, 0]);
-
-      // 7: Piston Assembly (Piston head + long driver blade)
-      const piston7 = new THREE.Group();
-      const pHead = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.36, 28), createMaterial("chrome"));
-      pHead.position.y = 0.55;
-      const pBlade = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.55, 0.035), createMaterial("chrome"));
-      pBlade.position.y = -0.35;
-      piston7.add(pHead, pBlade);
-      registerPartMesh(7, piston7, [fx, 0.25, 0], [-4.85, 0.35, 0]);
-
-      // 8: Cylinder
-      const cyl8 = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.52, 1.32, 28), createMaterial("chrome"));
-      registerPartMesh(8, cyl8, [fx, 0.35, 0], [-4.85, -0.85, 0]);
-
-      // 9: O-Ring
-      const ring9 = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.04, 12, 32), createMaterial("oring"));
-      ring9.rotation.x = Math.PI / 2;
-      registerPartMesh(9, ring9, [fx, -0.25, 0], [-4.85, -1.75, 0]);
-
-      // 10: Supply Hole Seal
-      const ring10 = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.035, 12, 32), createMaterial("oring"));
-      ring10.rotation.x = Math.PI / 2;
-      registerPartMesh(10, ring10, [fx, -0.45, 0], [-4.85, -2.2, 0]);
-
-      // 11: Bumper
-      const bump11 = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.38, 24), createMaterial("oring"));
-      registerPartMesh(11, bump11, [fx, -0.68, 0], [-4.85, -2.75, 0]);
-
-      // =======================================================================
-      // B. MAIN SILVER CAST BODY & EXTERIOR (NO. 44 ~ 51)
-      // =======================================================================
-      // 45: Silver Cast Aluminum Body with "JITOOL" Side Plates & "OIL" Stamp
-      const body45 = new THREE.Group();
-
-      // Front vertical cylinder housing
-      const frontHousing = new THREE.Mesh(new THREE.CylinderGeometry(0.73, 0.68, 2.25, 36), createMaterial("castSilver"));
-      frontHousing.position.set(fx, 0.28, 0);
-
-      // Left & Right Black Vertical "JITOOL" Nameplates
-      const jitoolTex = createJitoolSideBadgeTexture();
-      const badgeMat = new THREE.MeshStandardMaterial({ map: jitoolTex, metalness: 0.3, roughness: 0.4 });
-      const badgeLeft = new THREE.Mesh(new THREE.BoxGeometry(0.36, 1.65, 0.06), badgeMat);
-      badgeLeft.position.set(fx, 0.32, 0.69);
-      const badgeRight = badgeLeft.clone();
-      badgeRight.position.set(fx, 0.32, -0.69);
-      badgeRight.rotation.y = Math.PI;
-
-      // Neck bridge between front cylinder and handle
-      const neckBridge = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.38, 0.96), createMaterial("castSilver"));
-      neckBridge.position.set(-1.45, 0.68, 0);
-
-      // Horizontal main air chamber tube
-      const mainTube = new THREE.Mesh(new THREE.CylinderGeometry(0.51, 0.55, 3.35, 32), createMaterial("castSilver"));
-      mainTube.rotation.z = Math.PI / 2 - 0.1;
-      mainTube.position.set(-0.2, 0.92, 0);
-
-      // Rear OIL Stamp collar decal
-      const oilTex = createOilStampTexture();
-      const oilMat = new THREE.MeshStandardMaterial({ map: oilTex, metalness: 0.65, roughness: 0.35 });
-      const oilBand = new THREE.Mesh(new THREE.CylinderGeometry(0.525, 0.525, 0.48, 28, 1, true), oilMat);
-      oilBand.rotation.z = Math.PI / 2 - 0.1;
-      oilBand.rotation.x = 0.4;
-      oilBand.position.set(1.22, 1.07, 0);
-
-      // Rear angled support strut connecting handle to rear magazine
-      const rearStrut = new THREE.Mesh(new THREE.BoxGeometry(0.52, 1.48, 0.62), createMaterial("castSilver"));
-      rearStrut.rotation.z = 0.32;
-      rearStrut.position.set(1.22, -0.05, 0);
-
-      // Rear foot mount block
-      const rearFoot = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.36, 0.68), createMaterial("castSilver"));
-      rearFoot.position.set(1.42, -0.82, 0);
-
-      body45.add(frontHousing, badgeLeft, badgeRight, neckBridge, mainTube, oilBand, rearStrut, rearFoot);
-      registerPartMesh(45, body45, [0, 0, 0], [0.35, 0.75, 0]);
-
-      // 44: Ergonomic Black Textured Rubber Grip
-      const grip44 = new THREE.Mesh(new THREE.CylinderGeometry(0.545, 0.585, 2.38, 32), createMaterial("rubberGrip"));
-      grip44.rotation.z = Math.PI / 2 - 0.1;
-      registerPartMesh(44, grip44, [-0.25, 0.92, 0], [0.05, 2.35, 0]);
-
-      // 46: End Cap O-Ring
-      const r46 = new THREE.Mesh(new THREE.TorusGeometry(0.47, 0.04, 12, 32), createMaterial("oring"));
-      r46.rotation.y = Math.PI / 2;
-      registerPartMesh(46, r46, [1.52, 1.1, 0], [2.25, 1.35, 0]);
-
-      // 47: Matte Black Hex End Cap
-      const cap47 = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.48, 0.38, 6), createMaterial("matteBlack"));
-      cap47.rotation.z = Math.PI / 2 - 0.1;
-      registerPartMesh(47, cap47, [1.68, 1.12, 0], [2.85, 1.5, 0]);
-
-      // 48: Plug Cap & Rubber Tether Loop
-      const plugCap48 = new THREE.Group();
-      const loopCurve = new THREE.TorusGeometry(0.28, 0.024, 10, 28, Math.PI * 1.35);
-      const loopMesh = new THREE.Mesh(loopCurve, createMaterial("rubberGrip"));
-      loopMesh.rotation.z = -Math.PI * 0.85;
-      loopMesh.position.set(0.18, -0.14, 0);
-      const tipCap = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.22, 20), createMaterial("rubberGrip"));
-      tipCap.rotation.z = Math.PI / 2 - 0.1;
-      tipCap.position.set(0.45, 0.04, 0);
-      plugCap48.add(loopMesh, tipCap);
-      registerPartMesh(48, plugCap48, [1.98, 1.15, 0], [3.55, 2.05, 0]);
-
-      // 49: Chrome 1/4" Quick-Connect Air Plug
-      const airPlug49 = new THREE.Group();
-      const hexNut = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.18, 6), createMaterial("chrome"));
-      hexNut.rotation.z = Math.PI / 2 - 0.1;
-      const couplerBody = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.21, 0.56, 24), createMaterial("chrome"));
-      couplerBody.rotation.z = Math.PI / 2 - 0.1;
-      couplerBody.position.set(0.32, 0.03, 0);
-      airPlug49.add(hexNut, couplerBody);
-      registerPartMesh(49, airPlug49, [1.95, 1.15, 0], [4.25, 1.85, 0]);
-
-      // 50: Exhaust Cover & 51: Muffler
-      const exh50 = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.48, 0.44), createMaterial("matteBlack"));
-      registerPartMesh(50, exh50, [1.62, 0.62, 0.34], [3.65, 0.75, 0.48]);
-      const muf51 = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.38, 0.36), createMaterial("oring"));
-      registerPartMesh(51, muf51, [1.52, 0.62, 0.32], [3.05, 0.65, 0.48]);
-
-      // =======================================================================
-      // C. VALVE ASSEMBLY (NO. 12 ~ 40)
-      // =======================================================================
-      const vx1 = -2.25;
-      registerPartMesh(12, new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.33, 0.32, 24), createMaterial("brass")), [vx1, -0.95, 0], [-2.95, 2.75, 0]);
-      registerPartMesh(13, new THREE.Mesh(new THREE.TorusGeometry(0.23, 0.025, 10, 24), createMaterial("oring")), [vx1, -0.82, 0], [-3.4, 2.95, 0]);
-      registerPartMesh(14, new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.025, 10, 24), createMaterial("oring")), [vx1, -0.92, 0], [-3.4, 2.65, 0]);
-      registerPartMesh(15, new THREE.Mesh(new THREE.TorusGeometry(0.31, 0.025, 10, 24), createMaterial("oring")), [vx1, -1.04, 0], [-3.4, 2.35, 0]);
-      registerPartMesh(16, new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.035, 10, 24), createMaterial("oring")), [vx1, -1.14, 0], [-2.55, 2.0, 0]);
-      registerPartMesh(17, new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.23, 0.34, 24), createMaterial("brass")), [vx1, -1.24, 0], [-2.95, 1.55, 0]);
-      registerPartMesh(18, new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.02, 10, 24), createMaterial("oring")), [vx1, -1.12, 0], [-3.4, 1.75, 0]);
-      registerPartMesh(19, new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.02, 10, 24), createMaterial("oring")), [vx1, -1.25, 0], [-3.4, 1.48, 0]);
-      registerPartMesh(20, new THREE.Mesh(new THREE.TorusGeometry(0.23, 0.025, 10, 24), createMaterial("oring")), [vx1, -1.36, 0], [-3.4, 1.2, 0]);
-      registerPartMesh(21, new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.08, 20), createMaterial("chrome")), [vx1, -1.44, 0], [-2.95, 0.85, 0]);
-      registerPartMesh(22, new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.26, 24), createMaterial("brass")), [vx1, -1.55, 0], [-2.95, 0.35, 0]);
-      registerPartMesh(23, new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.28, 20), createMaterial("brass")), [vx1, -1.68, 0], [-2.95, -0.25, 0]);
-      registerPartMesh(24, new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.02, 10, 20), createMaterial("oring")), [vx1, -1.58, 0], [-3.4, -0.05, 0]);
-      registerPartMesh(25, new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.02, 10, 20), createMaterial("oring")), [vx1, -1.68, 0], [-3.4, -0.32, 0]);
-
-      // Secondary Valve Stem Stack (26 ~ 36)
-      const vx2 = -1.85;
-      registerPartMesh(26, new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.18, 18), createMaterial("chrome")), [vx2, -0.85, 0.12], [-1.55, 2.65, 0.2]);
-      registerPartMesh(27, new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.018, 8, 18), createMaterial("oring")), [vx2, -0.78, 0.12], [-1.15, 2.8, 0.2]);
-      registerPartMesh(28, new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.018, 8, 18), createMaterial("oring")), [vx2, -0.88, 0.12], [-1.15, 2.52, 0.2]);
-      registerPartMesh(29, new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.22, 16), createMaterial("chrome")), [vx2, -1.0, 0.12], [-1.55, 2.05, 0.2]);
-      registerPartMesh(30, new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.2, 18), createMaterial("brass")), [vx2, -1.14, 0.12], [-1.55, 1.5, 0.2]);
-      registerPartMesh(31, new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.018, 8, 18), createMaterial("oring")), [vx2, -1.14, 0.12], [-1.15, 1.5, 0.2]);
-      registerPartMesh(32, new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.34, 18), createMaterial("chrome")), [vx2, -1.32, 0.12], [-1.55, 0.9, 0.2]);
-      registerPartMesh(33, new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.018, 8, 18), createMaterial("oring")), [vx2, -1.32, 0.12], [-1.15, 0.9, 0.2]);
-      registerPartMesh(34, new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.18, 18), createMaterial("brass")), [vx2, -1.48, 0.12], [-1.55, 0.3, 0.2]);
-      registerPartMesh(35, new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.018, 8, 18), createMaterial("oring")), [vx2, -1.56, 0.12], [-1.15, -0.05, 0.2]);
-      registerPartMesh(36, new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.02, 10, 20), createMaterial("oring")), [vx1, -1.78, 0], [-2.15, -0.75, 0]);
-
-      // 37: Valve Housing (Dark under-body block visible in photo)
-      const vHousing37 = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.46, 0.72), createMaterial("matteBlack"));
-      registerPartMesh(37, vHousing37, [-1.72, -0.22, 0], [-2.75, -1.25, 0]);
-      registerPartMesh(38, new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.02, 8, 16), createMaterial("oring")), [-1.95, -0.24, 0.36], [-3.4, -1.35, 0.35]);
-
-      // 39: Speed Controller Slotted Screw (visible on side of valve housing in manual!)
-      const sc39 = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.22, 20), createMaterial("chrome"));
-      sc39.rotation.x = Math.PI / 2;
-      registerPartMesh(39, sc39, [-1.98, -0.24, 0.34], [-3.2, -2.05, 0.35]);
-
-      // 40: Bolts (M4x10L)
-      const bolt40 = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.22, 14), createMaterial("chrome"));
-      registerPartMesh(40, bolt40, [-1.65, -0.46, 0.2], [-2.45, -1.95, 0.25]);
-
-      // =======================================================================
-      // D. TRIGGER & CLICK LEVERS (NO. 41~43, 52~57, 70~71)
-      // =======================================================================
-      // 42: Curved Black Outer Trigger Set
-      const trig42 = new THREE.Group();
-      const trigArm = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.14, 0.26), createMaterial("matteBlack"));
-      trigArm.rotation.z = -0.15;
-      const trigTip = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.12, 0.26), createMaterial("matteBlack"));
-      trigTip.rotation.z = -0.68;
-      trigTip.position.set(0.38, -0.12, 0);
-      trig42.add(trigArm, trigTip);
-      registerPartMesh(42, trig42, [-1.35, -0.46, 0], [-1.85, -2.55, 0]);
-
-      registerPartMesh(41, new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.018, 8, 16), createMaterial("oring")), [-1.52, -0.35, 0.22], [-2.25, -2.25, 0.25]);
-      const pin43 = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.44, 14), createMaterial("chrome"));
-      pin43.rotation.x = Math.PI / 2;
-      registerPartMesh(43, pin43, [-1.52, -0.35, 0], [-1.45, -2.75, 0.25]);
-
-      // Inner Click Lever Assembly (54, 55, 56, 57)
-      registerPartMesh(54, new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.018, 8, 16), createMaterial("oring")), [0.85, -0.22, 0.22], [0.25, -0.35, 0.25]);
-      const spr55 = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.26, 16), createMaterial("chrome"));
-      spr55.rotation.x = Math.PI / 2;
-      registerPartMesh(55, spr55, [0.92, -0.22, 0], [0.65, -0.45, 0.15]);
-      const lev56 = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.22, 0.22), createMaterial("matteBlack"));
-      registerPartMesh(56, lev56, [1.02, -0.35, 0], [1.15, -0.65, 0]);
-      const pin57 = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.46, 14), createMaterial("chrome"));
-      pin57.rotation.x = Math.PI / 2;
-      registerPartMesh(57, pin57, [1.02, -0.35, 0], [1.45, -0.95, 0.28]);
-
-      // 70: Click Lever B (Curved Black Lever tucked under rear handle)
-      const lev70 = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.22, 0.28), createMaterial("matteBlack"));
-      lev70.rotation.z = 0.45;
-      registerPartMesh(70, lev70, [0.85, -0.32, 0], [3.55, -0.45, 0]);
-      const pin71 = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.46, 14), createMaterial("chrome"));
-      pin71.rotation.x = Math.PI / 2;
-      registerPartMesh(71, pin71, [0.98, -0.18, 0], [3.95, -0.75, 0.28]);
-
-      // 52: Click Lever A (Rear Latch Lever behind rear strut)
-      const lev52 = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.72, 0.28), createMaterial("matteBlack"));
-      lev52.rotation.z = 0.42;
-      registerPartMesh(52, lev52, [1.72, -0.38, 0], [3.45, -1.35, 0]);
-      const pin53 = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.36, 14), createMaterial("chrome"));
-      pin53.rotation.x = Math.PI / 2;
-      registerPartMesh(53, pin53, [1.82, -0.68, 0], [3.85, -1.65, 0.25]);
-
-      // =======================================================================
-      // E. MAGAZINE & DRIVER GUIDE ASSEMBLY (NO. 58 ~ 69)
-      // =======================================================================
-      // 58: Spacer
-      registerPartMesh(58, new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.68, 0.48), createMaterial("chrome")), [-2.42, -1.05, 0], [-0.45, -1.75, 0]);
-
-      // 59: Tapered Black Front Driver Guide Nose Plate
-      const nose59 = new THREE.Group();
-      const noseUpper = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.92, 0.56), createMaterial("matteBlack"));
-      noseUpper.position.y = 0.22;
-      const noseTip = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.14, 0.68, 4), createMaterial("matteBlack"));
-      noseTip.rotation.y = Math.PI / 4;
-      noseTip.scale.set(0.55, 1, 1.35);
-      noseTip.position.y = -0.52;
-      nose59.add(noseUpper, noseTip);
-      registerPartMesh(59, nose59, [-2.56, -1.28, 0], [-0.95, -2.05, 0]);
-
-      // 60: Front Hex Socket Bolts (M4x20L)
-      const b60 = new THREE.Group();
-      const b60Top = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.36, 16), createMaterial("matteBlack"));
-      b60Top.rotation.z = Math.PI / 2;
-      const b60Bot = b60Top.clone();
-      b60Bot.position.set(0, -0.34, 0);
-      b60.add(b60Top, b60Bot);
-      registerPartMesh(60, b60, [-2.68, -0.96, 0.18], [-1.55, -1.85, 0.2]);
-
-      // 61: Hex Socket Bolts (M4x16L)
-      const b61 = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.32, 16), createMaterial("matteBlack"));
-      b61.rotation.z = Math.PI / 2;
-      registerPartMesh(61, b61, [-2.68, -1.48, 0.18], [-1.55, -2.25, 0.2]);
-
-      // 62: Magazine Joint
-      registerPartMesh(62, new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.32, 0.44), createMaterial("gunmetal")), [1.25, -0.98, 0], [2.25, -1.25, 0]);
-
-      // 63: Magazine A (Inner Rail with Top Spec Decal)
-      const magA63 = new THREE.Group();
-      const railA = new THREE.Mesh(new THREE.BoxGeometry(4.42, 0.34, 0.44), createMaterial("gunmetal"));
-      const specTex = createMagazineSpecTexture();
-      const specLabel = new THREE.Mesh(
-        new THREE.PlaneGeometry(2.15, 0.34),
-        new THREE.MeshStandardMaterial({ map: specTex, roughness: 0.4, metalness: 0.2 })
-      );
-      specLabel.rotation.x = -Math.PI / 2;
-      specLabel.position.set(-0.25, 0.175, 0);
-      magA63.add(railA, specLabel);
-      registerPartMesh(63, magA63, [-0.15, -1.16, 0], [1.35, -1.85, 0]);
-
-      // 64: Flat Head Bolt
-      registerPartMesh(64, new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.04, 0.2, 16), createMaterial("chrome")), [0.85, -1.16, 0], [2.45, -2.2, 0]);
-
-      // 65: Pusher Spring
-      const spr65 = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 2.85, 16), createMaterial("chrome"));
-      spr65.rotation.z = Math.PI / 2;
-      registerPartMesh(65, spr65, [0.1, -1.34, 0], [1.75, -2.55, 0.15]);
-
-      // 66: Pusher
-      registerPartMesh(66, new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.32, 0.42), createMaterial("chrome")), [-1.35, -1.34, 0], [0.55, -2.55, 0.15]);
-
-      // 67: Roller Pin & 68: Roller
-      const rPin67 = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.38, 14), createMaterial("chrome"));
-      rPin67.rotation.x = Math.PI / 2;
-      registerPartMesh(67, rPin67, [-2.12, -1.46, 0], [-0.15, -2.95, 0.25]);
-      const rol68 = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.16, 18), createMaterial("chrome"));
-      rol68.rotation.x = Math.PI / 2;
-      registerPartMesh(68, rol68, [-2.12, -1.46, 0], [0.15, -3.15, 0.25]);
-
-      // 69: Magazine B Set (Outer Lower Channel that slides open in manual!)
-      const magB69 = new THREE.Group();
-      const railB = new THREE.Mesh(new THREE.BoxGeometry(4.62, 0.4, 0.52), createMaterial("gunmetal"));
-      const rearLatchTab = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.62, 0.52), createMaterial("gunmetal"));
-      rearLatchTab.position.set(2.22, 0.12, 0);
-      magB69.add(railB, rearLatchTab);
-      registerPartMesh(69, magB69, [-0.18, -1.48, 0], [1.55, -3.15, 0]);
-    }
-
-    // =========================================================================
-    // 4. FLOATING CALLOUT PINS & 3D RAYCAST INTERACTION
-    // =========================================================================
-    function buildFloatingCalloutPins() {
-      const layer = document.getElementById("callout-layer");
-      layer.innerHTML = "";
-
-      A1016_PARTS.forEach((p) => {
-        const pin = document.createElement("button");
-        pin.className = "callout-pin pointer-events-auto";
-        pin.textContent = p.no;
-        pin.title = `NO.${p.no} ${p.desc} (${p.partNo})`;
-        pin.onclick = (e) => {
-          e.stopPropagation();
-          selectPart(p.no, true);
-          if (window.innerWidth < 1024) {
-            toggleMobileDrawer(true);
-          }
-        };
-        layer.appendChild(pin);
-        if (partRegistry[p.no]) {
-          partRegistry[p.no].pinEl = pin;
-        }
-      });
-    }
-
-    function setupMeshClickSelection(domElement) {
-      let downX = 0, downY = 0;
-      domElement.addEventListener("pointerdown", (e) => {
-        downX = e.clientX;
-        downY = e.clientY;
-      });
-
-      domElement.addEventListener("pointerup", (e) => {
-        if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
-        const rect = domElement.getBoundingClientRect();
-        pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-        pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-
-        raycaster.setFromCamera(pointerNDC, camera);
-        const hits = raycaster.intersectObjects(assemblyRoot.children, true);
-        if (hits.length > 0) {
-          const hitNo = hits[0].object.userData.partNo;
-          if (hitNo) {
-            selectPart(hitNo, true);
-            if (window.innerWidth < 1024) {
-              toggleMobileDrawer(true);
-            }
-          }
-        }
-      });
-    }
-
-    // =========================================================================
-    // 5. ANIMATION LOOP (EXPLOSION, MAGAZINE LOAD DEMO, TRIGGER DEMO)
-    // =========================================================================
-    function updateAssemblyAnimation() {
-      // Smoothly interpolate explosion factor
-      currentExplosion += (targetExplosion - currentExplosion) * 0.14;
-      if (Math.abs(targetExplosion - currentExplosion) < 0.001) {
-        currentExplosion = targetExplosion;
-      }
-
-      // Magazine B Slide Demo interpolation (only when assembled)
-      const targetMagSlide = (isMagazineOpen && currentExplosion < 0.15) ? 1.85 : 0;
-      magSlideProgress += (targetMagSlide - magSlideProgress) * 0.15;
-
-      // Trigger pull pulse decay
-      if (triggerPulse > 0.001) {
-        triggerPulse *= 0.86;
-      } else {
-        triggerPulse = 0;
-      }
-
-      const container = document.getElementById("three-container");
-      const width = container.clientWidth;
-      const height = container.clientHeight;
-      const projVec = new THREE.Vector3();
-
-      A1016_PARTS.forEach((p) => {
-        const item = partRegistry[p.no];
-        if (!item) return;
-
-        // Base lerp between Assembled & Exploded positions
-        item.obj.position.lerpVectors(item.asmPos, item.expPos, currentExplosion);
-
-        // Apply Magazine B & Pusher open slide offset in Assembled mode
-        if (p.no === 69 || p.no === 66) {
-          item.obj.position.x += magSlideProgress;
-        }
-        // Apply Trigger pull rotation & Piston firing kick
-        if (p.no === 42) {
-          item.obj.rotation.z = triggerPulse * 0.38;
-        }
-        if (p.no === 7 && currentExplosion < 0.1) {
-          item.obj.position.y -= triggerPulse * 0.55;
-        }
-
-        // Update 2D screen badge coordinates
-        if (item.pinEl) {
-          if (!showCalloutPins || isCleanViewport || !item.obj.visible) {
-            item.pinEl.style.display = "none";
-          } else {
-            projVec.copy(item.obj.position);
-            projVec.project(camera);
-
-            const sx = (projVec.x * 0.5 + 0.5) * width;
-            const sy = (-projVec.y * 0.5 + 0.5) * height;
-
-            if (projVec.z > 1 || sx < 10 || sx > width - 10 || sy < 10 || sy > height - 10) {
-              item.pinEl.style.display = "none";
-            } else {
-              item.pinEl.style.display = "flex";
-              item.pinEl.style.left = `${sx}px`;
-              item.pinEl.style.top = `${sy}px`;
-            }
-          }
-        }
-      });
-    }
-
-    function animate() {
-      requestAnimationFrame(animate);
-      controls.update();
-      updateAssemblyAnimation();
-      renderer.render(scene, camera);
-    }
-
-    function handleResize() {
-      const container = document.getElementById("three-container");
-      if (!container || !renderer) return;
-      const w = container.clientWidth;
-      const h = container.clientHeight;
-      camera.fov = w < 768 ? 42 : 35;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-    }
-
-    // =========================================================================
-    // 6. UI CONTROLS, PART SELECTION, SEARCH & COPY
-    // =========================================================================
-    function selectPart(no, scrollRow = true) {
-      selectedNo = no;
-      const part = A1016_PARTS.find((item) => item.no === no);
-      if (!part) return;
-
-      const gMeta = GROUP_META[part.group] || GROUP_META.ALL;
-
-      // Update Desktop/Drawer Detail Card
-      document.getElementById("detail-no").textContent = part.no;
-      document.getElementById("detail-desc").textContent = part.desc;
-      document.getElementById("detail-partno").textContent = part.partNo;
-      document.getElementById("detail-qty").textContent = part.qty;
-      const grpBadge = document.getElementById("detail-group-badge");
-      grpBadge.textContent = `${gMeta.label} (${gMeta.range})`;
-      grpBadge.className = `text-[11px] px-2 py-0.5 rounded-md border font-semibold ${gMeta.badgeClass}`;
-
-      // Update Mobile Bottom Floating Pill
-      document.getElementById("mob-pill-no").textContent = part.no;
-      document.getElementById("mob-pill-desc").textContent = part.desc;
-      document.getElementById("mob-pill-partno").textContent = `· ${part.partNo}`;
-
-      // Highlight selected 3D mesh & badge
-      Object.entries(partRegistry).forEach(([key, entry]) => {
-        const isCurrent = Number(key) === no;
-        if (entry.pinEl) {
-          entry.pinEl.classList.toggle("active", isCurrent);
-        }
-        entry.obj.traverse((child) => {
-          if (child.isMesh && child.material && child.material.emissive) {
-            if (isCurrent) {
-              child.material.emissive.setHex(0xdc2626);
-              child.material.emissiveIntensity = 0.42;
-            } else {
-              child.material.emissive.setHex(0x000000);
-              child.material.emissiveIntensity = 0;
-            }
-          }
-        });
-      });
-
-      renderPartsTable(scrollRow);
-    }
-
-    function navigatePart(delta) {
-      const pool = activeGroupFilter === "ALL"
-        ? A1016_PARTS
-        : A1016_PARTS.filter((p) => p.group === activeGroupFilter);
-      if (pool.length === 0) return;
-      const idx = pool.findIndex((p) => p.no === selectedNo);
-      const nextIdx = idx === -1 ? 0 : (idx + delta + pool.length) % pool.length;
-      selectPart(pool[nextIdx].no, true);
-    }
-
-    function setExplosionTarget(val) {
-      targetExplosion = Math.max(0, Math.min(1, val));
-      const pct = Math.round(targetExplosion * 100);
-      document.getElementById("explode-slider").value = pct;
-      document.getElementById("explode-pct").textContent = `${pct}%`;
-
-      const presets = [
-        { id: "preset-asm", active: targetExplosion === 0 },
-        { id: "preset-half", active: Math.abs(targetExplosion - 0.5) < 0.05 },
-        { id: "preset-full", active: targetExplosion === 1 }
-      ];
-      presets.forEach((p) => {
-        const el = document.getElementById(p.id);
-        if (!el) return;
-        el.className = p.active
-          ? "px-2 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-bold bg-slate-900 text-white transition"
-          : "px-2 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-bold text-slate-600 hover:text-slate-950 transition";
-      });
-    }
-
-    function onSliderInput(val) {
-      setExplosionTarget(Number(val) / 100);
-    }
-
-    function toggleCleanViewportMode() {
-      isCleanViewport = !isCleanViewport;
-      const topHud = document.getElementById("viewport-hud-top");
-      const botBar = document.getElementById("mobile-bottom-bar");
-      const label = document.getElementById("clean-ui-label");
-      const btn = document.getElementById("btn-clean-ui");
-
-      if (isCleanViewport) {
-        topHud.style.display = "none";
-        if (botBar) botBar.style.display = "none";
-        toggleMobileDrawer(false);
-        label.textContent = "UI 보이기";
-        btn.className = "px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 flex items-center gap-1 transition shadow";
-      } else {
-        topHud.style.display = "flex";
-        if (botBar) botBar.style.display = "";
-        label.textContent = "UI 숨김";
-        btn.className = "px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white flex items-center gap-1 transition shadow";
-      }
-    }
-
-    function toggleMagazineDemo() {
-      if (targetExplosion > 0.1) {
-        setExplosionTarget(0);
-      }
-      isMagazineOpen = !isMagazineOpen;
-      const btn = document.getElementById("demo-mag-btn");
-      if (isMagazineOpen) {
-        btn.className = "px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-bold bg-sky-600 text-white transition flex items-center gap-1";
-        btn.innerHTML = "<span>매거진 닫기</span>";
-      } else {
-        btn.className = "px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition flex items-center gap-1";
-        btn.innerHTML = "<span>매거진 개방</span>";
-      }
-    }
-
-    function triggerFireDemo() {
-      if (targetExplosion > 0.1) {
-        setExplosionTarget(0);
-      }
-      triggerPulse = 1.0;
-    }
-
-    function toggleCallouts() {
-      showCalloutPins = !showCalloutPins;
-      const dot = document.getElementById("pin-indicator");
-      const btn = document.getElementById("btn-toggle-pins");
-      if (showCalloutPins) {
-        dot.className = "w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-sky-400";
-        btn.classList.add("text-sky-300");
-        btn.classList.remove("text-slate-400");
-      } else {
-        dot.className = "w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-500";
-        btn.classList.remove("text-sky-300");
-        btn.classList.add("text-slate-400");
-      }
-    }
-
-    function setCameraAngle(angle) {
-      const isMobile = window.innerWidth < 768;
-      const distScale = isMobile ? 1.24 : 1.0;
-      controls.target.set(0.0, isMobile ? -0.25 : -0.15, 0);
-      if (angle === "hero") {
-        camera.position.set(-5.8 * distScale, 3.4 * distScale, 8.6 * distScale);
-      } else if (angle === "left") {
-        camera.position.set(0, 0.2, 10.2 * distScale);
-      } else if (angle === "right") {
-        camera.position.set(0, 0.2, -10.2 * distScale);
-      } else if (angle === "front") {
-        camera.position.set(-10.2 * distScale, 0.4, 0.2);
-      }
-      controls.update();
-    }
-
-    function resetCameraView() {
-      setGroupFilter("ALL", false);
-      setCameraAngle("hero");
-    }
-
-    function setGroupFilter(group, focusCamera = false) {
-      activeGroupFilter = group;
-      if (group === "ALL") {
-        isolateSelectedGroup = false;
-      }
-
-      const meta = GROUP_META[group] || GROUP_META.ALL;
-      document.getElementById("group-summary-text").textContent = `${meta.label} (${meta.range} · ${meta.count}개)`;
-
-      // Sync Part List Group Tabs
-      document.querySelectorAll(".grp-tab").forEach((btn) => {
-        if (btn.dataset.grp === group) {
-          btn.className = "grp-tab shrink-0 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-sky-500 text-slate-950 whitespace-nowrap transition";
-        } else {
-          btn.className = "grp-tab shrink-0 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap transition";
-        }
-      });
-
-      // Sync 3D Viewport Quick Group Bar Buttons
-      document.querySelectorAll(".vgrp-btn").forEach((btn) => {
-        if (btn.dataset.vgrp === group) {
-          btn.className = "vgrp-btn shrink-0 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[11px] font-bold bg-slate-900 text-white shadow transition";
-        } else {
-          btn.className = "vgrp-btn shrink-0 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300 transition";
-        }
-      });
-
-      // Show/Hide Isolate Group Button
-      const isoBtn = document.getElementById("btn-isolate-group");
-      if (group === "ALL") {
-        isoBtn.classList.add("hidden");
-      } else {
-        isoBtn.classList.remove("hidden");
-        updateIsolateButtonUI();
-      }
-
-      applyGroupVisibilityAndOpacity();
-
-      // Auto-select first part in group if current part is outside group
-      const currentPart = A1016_PARTS.find((p) => p.no === selectedNo);
-      if (group !== "ALL" && (!currentPart || currentPart.group !== group)) {
-        const firstInGroup = A1016_PARTS.find((p) => p.group === group);
-        if (firstInGroup) selectPart(firstInGroup.no, true);
-      } else {
-        renderPartsTable(false);
-      }
-
-      if (focusCamera) {
-        focusCameraOnGroup(group);
-      }
-    }
-
-    function toggleIsolateGroup() {
-      if (activeGroupFilter === "ALL") return;
-      isolateSelectedGroup = !isolateSelectedGroup;
-      updateIsolateButtonUI();
-      applyGroupVisibilityAndOpacity();
-    }
-
-    function updateIsolateButtonUI() {
-      const isoBtn = document.getElementById("btn-isolate-group");
-      if (isolateSelectedGroup) {
-        isoBtn.textContent = "선택 그룹만: ON";
-        isoBtn.className = "shrink-0 ml-0.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[11px] font-bold bg-rose-600 text-white shadow transition";
-      } else {
-        isoBtn.textContent = "선택 그룹만: OFF";
-        isoBtn.className = "shrink-0 ml-0.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[11px] font-bold bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 transition";
-      }
-    }
-
-    function toggleXrayMode() {
-      xrayBodyMode = !xrayBodyMode;
-      const dot = document.getElementById("xray-indicator");
-      const btn = document.getElementById("btn-xray");
-      if (xrayBodyMode) {
-        dot.className = "w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-400";
-        btn.classList.add("text-amber-300", "border-amber-500/50");
-      } else {
-        dot.className = "w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-500";
-        btn.classList.remove("text-amber-300", "border-amber-500/50");
-      }
-      applyGroupVisibilityAndOpacity();
-    }
-
-    function applyGroupVisibilityAndOpacity() {
-      A1016_PARTS.forEach((p) => {
-        const entry = partRegistry[p.no];
-        if (!entry) return;
-
-        const match = activeGroupFilter === "ALL" || p.group === activeGroupFilter;
-
-        // Handle Isolate Group (completely hide non-selected parts)
-        entry.obj.visible = isolateSelectedGroup ? match : true;
-
-        if (entry.pinEl) {
-          entry.pinEl.classList.toggle("dimmed", !match);
-        }
-
-        // Determine target opacity (Group dimming + X-Ray exterior see-through)
-        let targetOpacity = 1.0;
-        if (!match) {
-          targetOpacity = 0.12;
-        } else if (xrayBodyMode && (p.no === 45 || p.no === 44 || p.no === 69)) {
-          targetOpacity = 0.25;
-        }
-
-        entry.obj.traverse((child) => {
-          if (child.isMesh && child.material) {
-            child.material.transparent = targetOpacity < 0.99;
-            child.material.opacity = targetOpacity;
-            child.material.depthWrite = targetOpacity > 0.5;
-          }
-        });
-      });
-    }
-
-    function focusCameraOnGroup(group) {
-      if (group === "ALL") {
-        setCameraAngle("hero");
-        return;
-      }
-      if (group === "CYLINDER") {
-        controls.target.set(-2.3, 0.35, 0);
-        camera.position.set(-6.2, 2.2, 5.4);
-      } else if (group === "VALVE") {
-        controls.target.set(-1.85, -0.55, 0);
-        camera.position.set(-5.0, -0.4, 5.5);
-      } else if (group === "BODY") {
-        controls.target.set(0.2, 0.75, 0);
-        camera.position.set(1.2, 2.8, 7.6);
-      } else if (group === "MAGAZINE") {
-        controls.target.set(0.1, -1.1, 0);
-        camera.position.set(0.8, -0.6, 7.4);
-      }
-      controls.update();
-    }
-
-    function renderPartsTable(scrollToActive = false) {
-      const q = document.getElementById("search-input").value.trim().toLowerCase();
-      document.getElementById("search-clear").classList.toggle("hidden", q.length === 0);
-
-      const list = A1016_PARTS.filter((p) => {
-        if (activeGroupFilter !== "ALL" && p.group !== activeGroupFilter) return false;
-        if (!q) return true;
-        return (
-          String(p.no) === q ||
-          String(p.no).includes(q) ||
-          p.desc.toLowerCase().includes(q) ||
-          p.partNo.toLowerCase().includes(q)
-        );
-      });
-
-      const tbody = document.getElementById("parts-tbody");
-      tbody.innerHTML = list
-        .map((p) => {
-          const active = p.no === selectedNo;
-          const gMeta = GROUP_META[p.group] || GROUP_META.ALL;
-          return `
-            <tr
-              id="part-row-${p.no}"
-              onclick="selectPart(${p.no}, false)"
-              class="cursor-pointer transition ${
-                active ? "bg-red-500/20 text-white font-bold" : "hover:bg-slate-800/75 text-slate-300"
-              }"
-            >
-              <td class="py-2 px-2.5 text-center">
-                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-[11px] font-extrabold ${
-                  active ? "bg-red-600 text-white" : "bg-slate-800 text-slate-200 border border-slate-700"
-                }">
-                  ${p.no}
-                </span>
-              </td>
-              <td class="py-2 px-2 leading-snug">
-                <div>${p.desc}</div>
-                <span class="inline-block mt-0.5 text-[10px] px-1.5 py-0.2 rounded border ${gMeta.badgeClass}">
-                  ${gMeta.label}
-                </span>
-              </td>
-              <td class="py-2 px-2 font-mono-code text-sky-400 whitespace-nowrap">${p.partNo}</td>
-              <td class="py-2 px-2.5 text-center font-mono-code text-slate-400">${p.qty}</td>
-            </tr>
-          `;
-        })
-        .join("");
-
-      if (scrollToActive) {
-        const row = document.getElementById(`part-row-${selectedNo}`);
-        if (row) {
-          row.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }
-      }
-    }
-
-    function clearSearchInput() {
-      document.getElementById("search-input").value = "";
-      renderPartsTable(false);
-    }
-
-    function scrollPartsList(direction) {
-      const scroller = document.getElementById("parts-scroll-container");
-      if (!scroller) return;
-      scroller.scrollTo({
-        top: direction === "top" ? 0 : scroller.scrollHeight,
-        behavior: "smooth"
-      });
-    }
-
-    function copyCurrentPartNo() {
-      const partNoText = document.getElementById("detail-partno").textContent;
-      const tmp = document.createElement("input");
-      tmp.value = partNoText;
-      document.body.appendChild(tmp);
-      tmp.select();
-      document.execCommand("copy");
-      document.body.removeChild(tmp);
-
-      const fb = document.getElementById("copy-feedback");
-      fb.style.opacity = "1";
-      setTimeout(() => {
-        fb.style.opacity = "0";
-      }, 1600);
-    }
-
-    function toggleMobileDrawer(open) {
-      const drawer = document.getElementById("inspector-drawer");
-      if (open) {
-        drawer.classList.remove("translate-y-full");
-        renderPartsTable(true);
-      } else {
-        drawer.classList.add("translate-y-full");
-      }
-    }
-
-    function exportStandaloneHtml() {
-      const htmlSource = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      const blob = new Blob([htmlSource], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "JITOOL_A1016_3D_Viewer.html";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-
-    window.onload = function () {
-      initThreeViewer();
-      renderPartsTable(false);
-      animate();
-    };
-  </script>
+  <!-- Hover Tooltip -->
+  <div id="hover-tooltip"></div>
+
+  <!-- Bottom Desktop Control Hint -->
+  <div class="hint-bar">
+    <span><b>좌클릭 드래그</b> 회전</span>
+    <span><b>휠</b> 확대/축소</span>
+    <span><b>우클릭 드래그</b> 이동</span>
+    <span><b>3D 번호 클릭</b> 부품리스트 바로가기</span>
+  </div>
+
+  <!-- Smartphone Bottom 4-Action Bar -->
+  <nav class="mobile-bottom-bar" aria-label="모바일 빠른 메뉴">
+    <button id="m-btn-controls" class="m-btn">
+      <span class="m-icon">🎛</span>
+      <span>조작</span>
+    </button>
+    <button id="m-btn-fire" class="m-btn m-btn-fire">
+      <span class="m-icon">⚡</span>
+      <span>타정</span>
+    </button>
+    <button id="m-btn-bom" class="m-btn">
+      <span class="m-icon">📋</span>
+      <span>부품</span>
+    </button>
+    <button id="m-btn-blueprint" class="m-btn">
+      <span class="m-icon">📐</span>
+      <span>도면</span>
+    </button>
+  </nav>
+
+  <!-- Zoomable 2D Original Blueprint & Part List Modal -->
+  <div id="blueprint-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="2D 원본 도면 뷰어">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-tabs">
+          <button class="btn bp-tab active" data-img="./assets/exploded.png">JS2228 원본 분해도</button>
+          <button class="btn bp-tab" data-img="./assets/partlist.png">JS2228 공식 파트리스트 (90종)</button>
+        </div>
+        <div class="modal-tools">
+          <button id="bp-zoom-out" class="btn">－</button>
+          <button id="bp-zoom-reset" class="btn">100%</button>
+          <button id="bp-zoom-in" class="btn">＋</button>
+          <button id="bp-close" class="btn btn-primary">닫기 ✕</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <img id="bp-img" src="./assets/exploded.png" alt="JS2228 2D 원본 분해도" />
+      </div>
+    </div>
+  </div>
+
+  <script src="./dist/bundle.js"></script>
 </body>
 </html>
