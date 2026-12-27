@@ -2,12 +2,12 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { createMaterials } from './scene/materials.js';
-import { buildJS2228 } from './scene/buildJS2228.js';
-import { JS2228Animator } from './scene/animation.js';
+import { buildJN65S } from './scene/buildJN65S.js';
+import { JN65SAnimator } from './scene/animation.js';
 import { ASSEMBLY_GROUPS, BOM_PARTS, MESH_INFO, PART_CALLOUTS } from './data/parts.js';
 
 // =========================================================================
-// 1. THREE.JS STUDIO SCENE & RENDERER SETUP
+// 1. THREE.JS STUDIO SCENE & RENDERER
 // =========================================================================
 const canvasWrap = document.getElementById('viewer-canvas-wrap');
 const scene = new THREE.Scene();
@@ -30,13 +30,10 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.15;
 canvasWrap.appendChild(renderer.domElement);
 
-// Studio PBR environment reflections
 const pmrem = new THREE.PMREMGenerator(renderer);
-const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environment = envTex;
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
-// Three-point studio lighting + rim light for crisp metallic highlights
-const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0x1e293b, 0.72);
+const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0x1e293b, 0.75);
 scene.add(hemiLight);
 
 const keyLight = new THREE.DirectionalLight(0xffffff, 1.95);
@@ -60,7 +57,7 @@ const rimLight = new THREE.DirectionalLight(0xfca5a5, 0.58);
 rimLight.position.set(1.2, 4.5, -5.2);
 scene.add(rimLight);
 
-// Subtle studio turntable floor with soft shadow catcher & CAD ring
+// Studio floor + subtle CAD rings
 const floorGroup = new THREE.Group();
 const shadowFloor = new THREE.Mesh(
   new THREE.CircleGeometry(5.5, 64),
@@ -76,13 +73,13 @@ const studioRingMat = new THREE.MeshBasicMaterial({
   transparent: true,
   opacity: 0.14
 });
-const studioRing = new THREE.Mesh(new THREE.RingGeometry(2.12, 2.15, 72), studioRingMat);
+const studioRing = new THREE.Mesh(new THREE.RingGeometry(2.05, 2.08, 72), studioRingMat);
 studioRing.rotation.x = -Math.PI / 2;
 studioRing.position.y = 0.005;
 floorGroup.add(studioRing);
 
 const studioInnerRing = new THREE.Mesh(
-  new THREE.RingGeometry(1.38, 1.395, 64),
+  new THREE.RingGeometry(1.32, 1.335, 64),
   new THREE.MeshBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.10 })
 );
 studioInnerRing.rotation.x = -Math.PI / 2;
@@ -91,15 +88,14 @@ floorGroup.add(studioInnerRing);
 scene.add(floorGroup);
 
 // =========================================================================
-// 2. BUILD JS2228 3D MODEL & ANIMATOR
+// 2. BUILD JN65S 3D MODEL & ANIMATOR
 // =========================================================================
 const materials = createMaterials();
-const model = buildJS2228(materials);
+const model = buildJN65S(materials);
 scene.add(model.root);
 
-const animator = new JS2228Animator(model, materials);
+const animator = new JN65SAnimator(model, materials);
 
-// Orbit Controls
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = 0.075;
@@ -109,14 +105,14 @@ controls.maxPolarAngle = Math.PI * 0.53;
 controls.autoRotate = false;
 controls.autoRotateSpeed = 1.4;
 
-// Camera presets tailored for JS2228 silhouette (optically centered between left dock & right BOM drawer!)
+// Optically centered presets (between left dock & right BOM drawer on desktop; centered on mobile!)
 const CAM_PRESETS = {
-  iso:   { pos: [ 1.65, 2.55,  6.25], target: [ 0.28, 1.50, 0.00] },
-  front: { pos: [ 0.26, 1.58,  6.35], target: [ 0.26, 1.50, 0.00] },
-  back:  { pos: [ 0.26, 1.58, -6.35], target: [ 0.26, 1.50, 0.00] },
-  nose:  { pos: [-2.65, 0.78,  1.85], target: [-0.96, 0.54, 0.00] },
-  top:   { pos: [ 0.15, 6.25,  1.15], target: [ 0.22, 1.48, 0.00] },
-  rear:  { pos: [ 3.75, 2.25,  2.45], target: [ 0.85, 1.60, 0.00] }
+  iso:   { pos: [ 1.65, 2.45,  6.15], target: [ 0.24, 1.44, 0.00] },
+  front: { pos: [ 0.22, 1.52,  6.25], target: [ 0.22, 1.44, 0.00] },
+  back:  { pos: [ 0.22, 1.52, -6.25], target: [ 0.22, 1.44, 0.00] },
+  drum:  { pos: [ 1.95, 1.45,  3.15], target: [ 0.34, 0.88, 0.00] },
+  nose:  { pos: [-2.65, 0.92,  2.25], target: [-0.90, 0.72, 0.00] },
+  top:   { pos: [ 0.10, 6.15,  1.15], target: [ 0.16, 1.42, 0.00] }
 };
 
 let camAnim = null;
@@ -125,10 +121,8 @@ let mobileSheetYOffset = 0;
 function moveCamera(presetKey, instant = false) {
   const p = CAM_PRESETS[presetKey] || CAM_PRESETS.iso;
   const mobile = isMobileViewport();
-  // Scale distance cleanly for narrow portrait aspect ratios so nose-to-air-plug fits with breathing room
-  const mobileScale = mobile ? Math.min(2.25, Math.max(1.65, 0.96 / Math.max(0.42, camera.aspect))) : 1.0;
-  // On mobile there are no side drawers, so center target.x symmetrically around the tool!
-  const tx = mobile && (presetKey === 'iso' || presetKey === 'front' || presetKey === 'back') ? 0.14 : p.target[0];
+  const mobileScale = mobile ? Math.min(2.20, Math.max(1.62, 0.96 / Math.max(0.42, camera.aspect))) : 1.0;
+  const tx = mobile && (presetKey === 'iso' || presetKey === 'front' || presetKey === 'back') ? 0.08 : p.target[0];
   const destPos = new THREE.Vector3(
     p.pos[0] * mobileScale,
     p.pos[1] * (mobile ? 1.32 : 1.0),
@@ -159,9 +153,8 @@ moveCamera('iso', true);
 // 3. DISPLAY MODES (SOLID / CUTAWAY / X-RAY / WIREFRAME)
 // =========================================================================
 let currentViewMode = 'solid';
-
-// Store original material props for clean restoration
 const originalMatStates = new Map();
+
 model.root.traverse((obj) => {
   if (obj.isMesh && obj.material && !originalMatStates.has(obj.material)) {
     originalMatStates.set(obj.material, {
@@ -176,7 +169,6 @@ model.root.traverse((obj) => {
 function applyViewMode(mode) {
   currentViewMode = mode;
 
-  // Restore all materials first
   originalMatStates.forEach((st, mat) => {
     if (mat === materials.airPuff) return;
     mat.transparent = st.transparent;
@@ -186,35 +178,30 @@ function applyViewMode(mode) {
     mat.needsUpdate = true;
   });
 
-  // Reset front cutaway shell visibility
   model.cutawayShellMeshes.forEach((m) => {
     m.visible = true;
   });
 
   if (mode === 'cutaway') {
-    // Open the front +Z cast cylinder shell & trigger boss cleanly to expose internal piston/cylinder/valve!
     materials.castAluminumCutaway.transparent = true;
     materials.castAluminumCutaway.opacity = 0.14;
     materials.castAluminumCutaway.depthWrite = false;
     materials.castAluminumCutaway.needsUpdate = true;
-    // Also hide front vertical logo decal on +Z so internal cylinder shines crisply
     model.cutawayShellMeshes.forEach((m) => {
-      if (m.material === materials.verticalLogoDecal || m.material === materials.matteBlack) {
+      if (m.material === materials.bodyLogoDecal) {
         m.visible = false;
       }
     });
   } else if (mode === 'xray') {
-    const exteriorMats = [
+    const extMats = [
       materials.jitoolRedCap,
       materials.castAluminum,
       materials.castAluminumCutaway,
       materials.rubberGrip,
-      materials.magDarkAnodized,
-      materials.magCoverSilver,
-      materials.machinedSteel,
-      materials.matteBlack
+      materials.matteBlack,
+      materials.machinedSteel
     ];
-    exteriorMats.forEach((mat) => {
+    extMats.forEach((mat) => {
       mat.transparent = true;
       mat.opacity = 0.22;
       mat.depthWrite = false;
@@ -234,7 +221,7 @@ function applyViewMode(mode) {
 }
 
 // =========================================================================
-// 4. 3D SELECTION, HIGHLIGHTING & INSPECTOR HUD
+// 4. SELECTION, HIGHLIGHTING & INSPECTOR HUD
 // =========================================================================
 let selectedMeshId = null;
 let selectedPartNo = null;
@@ -242,9 +229,9 @@ const highlightEmissive = new THREE.Color(0x0ea5e9);
 const savedEmissives = new Map();
 
 function clearHighlight() {
-  savedEmissives.forEach((colorHex, mesh) => {
+  savedEmissives.forEach((hex, mesh) => {
     if (mesh.material && mesh.material.emissive) {
-      mesh.material.emissive.setHex(colorHex);
+      mesh.material.emissive.setHex(hex);
     }
   });
   savedEmissives.clear();
@@ -252,24 +239,16 @@ function clearHighlight() {
 
 function highlightMeshGroup(meshId) {
   clearHighlight();
-  if (!meshId) return;
-  model.root.traverse((obj) => {
-    if (obj.isMesh && obj.userData.meshId === meshId && obj.material && obj.material.emissive) {
-      // Clone material on first highlight only if shared? Better: tint emissive gently on group
+  const groupObj = model.parts[meshId];
+  if (!groupObj) return;
+  groupObj.traverse((obj) => {
+    if (obj.isMesh && obj.material && obj.material.emissive) {
       if (!savedEmissives.has(obj)) {
         savedEmissives.set(obj, obj.material.emissive.getHex());
       }
+      obj.material.emissive.copy(highlightEmissive).multiplyScalar(0.32);
     }
   });
-  // Apply emissive safely to unique materials used exclusively or highlight via dedicated emissive
-  const groupObj = model.parts[meshId];
-  if (groupObj) {
-    groupObj.traverse((obj) => {
-      if (obj.isMesh && obj.material && obj.material.emissive) {
-        obj.material.emissive.copy(highlightEmissive).multiplyScalar(0.32);
-      }
-    });
-  }
 }
 
 const inspectorHud = document.getElementById('inspector-hud');
@@ -281,14 +260,12 @@ const hudDesc = document.getElementById('hud-desc');
 function showInspector(meshId, exactPart = null) {
   const info = MESH_INFO[meshId];
   if (!info) return;
-
   hudGroup.textContent = exactPart ? `${info.group} · #${exactPart.no}` : info.group;
   hudTitle.textContent = exactPart ? `#${exactPart.no} ${exactPart.name}` : info.title;
   hudCodes.textContent = exactPart
     ? `PART NO. ${exactPart.code}  |  QTY: ${exactPart.qty}  (${info.title})`
     : `${info.partNos}  |  ${info.codes}`;
   hudDesc.textContent = info.desc;
-
   inspectorHud.classList.add('visible');
   document.body.classList.add('hud-open');
 }
@@ -351,11 +328,8 @@ function renderBomList() {
     row.dataset.no = String(part.no);
     row.dataset.meshId = part.meshId;
 
-    if (selectedPartNo === part.no) {
-      row.classList.add('exact-hit');
-    } else if (selectedMeshId === part.meshId) {
-      row.classList.add('selected');
-    }
+    if (selectedPartNo === part.no) row.classList.add('exact-hit');
+    else if (selectedMeshId === part.meshId) row.classList.add('selected');
 
     row.innerHTML = `
       <div class="bom-no">${part.no}</div>
@@ -365,11 +339,7 @@ function renderBomList() {
       </div>
       <div class="bom-qty">×${part.qty}</div>
     `;
-
-    row.addEventListener('click', () => {
-      selectPart(part, false);
-    });
-
+    row.addEventListener('click', () => selectPart(part, false));
     bomListEl.appendChild(row);
   });
 }
@@ -386,16 +356,12 @@ function syncBomSelectionUI() {
 function selectPart(part, openAndScrollBom = true) {
   selectedMeshId = part.meshId;
   selectedPartNo = part.no;
-
   highlightMeshGroup(part.meshId);
   showInspector(part.meshId, part);
   syncCalloutActiveUI();
 
   if (openAndScrollBom) {
-    // Switch to BOM tab
     switchDrawerTab('bom');
-
-    // Open drawer on desktop or slide up BOM sheet on mobile
     if (isMobileViewport()) {
       openMobileSheet('bom');
     } else {
@@ -403,7 +369,6 @@ function selectPart(part, openAndScrollBom = true) {
       document.getElementById('btn-toggle-drawer').classList.add('active');
     }
 
-    // Clear blocking filters if target part isn't currently visible
     const isBlocked =
       (activeGroup !== 'all' && part.group !== activeGroup) ||
       (searchTerm.trim() !== '' &&
@@ -421,7 +386,6 @@ function selectPart(part, openAndScrollBom = true) {
       syncBomSelectionUI();
     }
 
-    // Smoothly scroll exact part row into center view & re-trigger flash animation
     requestAnimationFrame(() => {
       const targetRow = bomListEl.querySelector(`.bom-item[data-no="${part.no}"]`);
       if (targetRow) {
@@ -444,7 +408,6 @@ bomSearchEl.addEventListener('input', (e) => {
 renderGroupChips();
 renderBomList();
 
-// Drawer tab switching
 function switchDrawerTab(tabName) {
   document.querySelectorAll('.drawer-tab').forEach((t) => {
     t.classList.toggle('active', t.dataset.tab === tabName);
@@ -483,9 +446,7 @@ const calloutNodes = PART_CALLOUTS.map((def) => {
   pin.title = part ? `#${part.no} ${part.name} (${part.code}) — 클릭 시 부품리스트 이동` : `#${def.no}`;
   pin.addEventListener('click', (ev) => {
     ev.stopPropagation();
-    if (part) {
-      selectPart(part, true);
-    }
+    if (part) selectPart(part, true);
   });
   calloutLayer.appendChild(pin);
 
@@ -515,7 +476,6 @@ function syncCalloutActiveUI() {
 
 const _vAnchor = new THREE.Vector3();
 const _vPin = new THREE.Vector3();
-const _camDir = new THREE.Vector3();
 
 function updateCallouts() {
   const showInterior =
@@ -526,10 +486,10 @@ function updateCallouts() {
 
   const w = window.innerWidth;
   const h = window.innerHeight;
-  camera.getWorldDirection(_camDir);
 
   calloutNodes.forEach((node) => {
-    const visible = calloutsEnabled && (!node.def.interior || showInterior);
+    const parentGroup = model.parts[node.def.partKey] || model.root;
+    const visible = calloutsEnabled && parentGroup.visible && (!node.def.interior || showInterior);
     if (!visible) {
       node.pin.style.display = 'none';
       node.line.style.display = 'none';
@@ -537,12 +497,8 @@ function updateCallouts() {
       return;
     }
 
-    const parentGroup = model.parts[node.def.partKey] || model.root;
-    _vAnchor.copy(node.localAnchor).applyMatrix4(parentGroup.matrixWorld);
-    _vPin.copy(node.localPin).applyMatrix4(parentGroup.matrixWorld);
-
-    _vAnchor.project(camera);
-    _vPin.project(camera);
+    _vAnchor.copy(node.localAnchor).applyMatrix4(parentGroup.matrixWorld).project(camera);
+    _vPin.copy(node.localPin).applyMatrix4(parentGroup.matrixWorld).project(camera);
 
     if (_vAnchor.z > 1 || _vPin.z > 1) {
       node.pin.style.display = 'none';
@@ -573,7 +529,7 @@ function updateCallouts() {
 }
 
 // =========================================================================
-// 7. RAYCASTING (CLICK & HOVER ON 3D MESHES)
+// 7. RAYCASTING (CLICK & HOVER)
 // =========================================================================
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
@@ -611,9 +567,7 @@ renderer.domElement.addEventListener('pointermove', (e) => {
 });
 
 renderer.domElement.addEventListener('pointerup', (e) => {
-  const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
-  if (dist > 6) return; // Ignore orbit drags
-
+  if (Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y) > 6) return;
   pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
   pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
   raycaster.setFromCamera(pointer, camera);
@@ -622,22 +576,18 @@ renderer.domElement.addEventListener('pointerup', (e) => {
   const hitMesh = hits.find((h) => h.object.visible && h.object.userData.meshId);
   if (hitMesh) {
     const mId = hitMesh.object.userData.meshId;
-    const representativePart = BOM_PARTS.find((p) => p.meshId === mId);
-    if (representativePart) {
-      selectPart(representativePart, !isMobileViewport());
-    }
+    const part = BOM_PARTS.find((p) => p.meshId === mId);
+    if (part) selectPart(part, !isMobileViewport());
   }
 });
 
 // =========================================================================
-// 8. UI CONTROLS, SIMULATION BUTTONS & MOBILE SHEETS
+// 8. UI CONTROLS, SIMULATIONS & MOBILE SHEETS
 // =========================================================================
-// Display modes
 document.querySelectorAll('.mode-btn').forEach((btn) => {
   btn.addEventListener('click', () => applyViewMode(btn.dataset.mode));
 });
 
-// Explode slider
 const explodeSlider = document.getElementById('explode-slider');
 const explodeVal = document.getElementById('explode-val');
 explodeSlider.addEventListener('input', (e) => {
@@ -646,15 +596,12 @@ explodeSlider.addEventListener('input', (e) => {
   animator.setExplode(val / 100);
 });
 
-// Simulation buttons
-const stapleBadge = document.getElementById('staple-count');
-animator.onStapleChange = (left) => {
-  stapleBadge.textContent = `${left}/100`;
+const nailBadge = document.getElementById('nail-count');
+animator.onNailChange = (left) => {
+  nailBadge.textContent = `${left}/200`;
 };
 
-const handleFire = () => {
-  animator.triggerFire();
-};
+const handleFire = () => animator.triggerFire();
 document.getElementById('btn-fire').addEventListener('click', handleFire);
 document.getElementById('m-btn-fire').addEventListener('click', handleFire);
 
@@ -662,17 +609,25 @@ const btnMag = document.getElementById('btn-mag');
 btnMag.addEventListener('click', () => {
   const opened = animator.toggleMagazine();
   btnMag.classList.toggle('active', opened);
-  btnMag.textContent = opened ? '📁 매거진 닫기' : '📂 매거진 열기';
+  btnMag.textContent = opened ? '📁 드럼 닫기' : '📂 드럼 열기';
 });
 
-const btnPipe = document.getElementById('btn-pipe');
-btnPipe.addEventListener('click', () => {
-  const shown = animator.togglePbPipe();
-  btnPipe.classList.toggle('active', shown);
-  btnPipe.textContent = shown ? '🟠 파이프 숨김' : '🟠 PB 파이프';
+const btnPlatform = document.getElementById('btn-platform');
+const STEP_LABELS = { 1: '⚙ 높이 1단', 2: '⚙ 높이 2단', 3: '⚙ 높이 3단', 4: '⚙ 높이 4단' };
+btnPlatform.addEventListener('click', () => {
+  const step = animator.cyclePlatformStep();
+  btnPlatform.textContent = STEP_LABELS[step];
+  btnPlatform.classList.toggle('active', step > 1);
 });
 
-// Camera presets
+const btnNoMar = document.getElementById('btn-nomar');
+const noMarState = document.getElementById('nomar-state');
+btnNoMar.addEventListener('click', () => {
+  const attached = animator.toggleNoMarPad();
+  btnNoMar.classList.toggle('active', attached);
+  noMarState.textContent = attached ? '장착' : '분리';
+});
+
 document.querySelectorAll('.cam-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.cam-btn').forEach((b) => b.classList.remove('active'));
@@ -686,7 +641,6 @@ document.getElementById('btn-reset-cam').addEventListener('click', () => {
   moveCamera('iso');
 });
 
-// Top action bar buttons
 const btnCallouts = document.getElementById('btn-callouts');
 btnCallouts.addEventListener('click', () => {
   calloutsEnabled = !calloutsEnabled;
@@ -701,7 +655,7 @@ btnStudio.addEventListener('click', () => {
   canvasWrap.classList.toggle('light-studio', lightStudio);
   btnStudio.classList.toggle('active', lightStudio);
   btnStudio.textContent = lightStudio ? '🌙 다크' : '☀ 스튜디오';
-  hemiLight.intensity = lightStudio ? 1.05 : 0.72;
+  hemiLight.intensity = lightStudio ? 1.05 : 0.75;
   studioRingMat.color.setHex(lightStudio ? 0x0284c7 : 0x38bdf8);
   studioRingMat.opacity = lightStudio ? 0.24 : 0.14;
 });
@@ -718,8 +672,8 @@ btnToggleDrawer.addEventListener('click', () => {
   btnToggleDrawer.classList.toggle('active', !collapsed);
 });
 
-// Mobile Slide-up Sheet Management (smoothly lifts 3D model into upper half!)
-let activeMobileSheet = null; // null | 'controls' | 'bom'
+// Mobile Slide-up Sheet Management
+let activeMobileSheet = null;
 const mBtnControls = document.getElementById('m-btn-controls');
 const mBtnBom = document.getElementById('m-btn-bom');
 
@@ -736,13 +690,12 @@ function openMobileSheet(sheet) {
   mBtnBom.classList.toggle('active', sheet === 'bom');
   document.body.classList.add('mobile-sheet-open');
 
-  // Shift camera target downward slightly so the 3D JS2228 rises into the upper half cleanly!
-  mobileSheetYOffset = 0.56;
+  mobileSheetYOffset = 0.54;
   camAnim = {
     startPos: camera.position.clone(),
     startTarget: controls.target.clone(),
     endPos: camera.position.clone(),
-    endTarget: new THREE.Vector3(controls.target.x, 1.48 - mobileSheetYOffset, controls.target.z),
+    endTarget: new THREE.Vector3(controls.target.x, 1.44 - mobileSheetYOffset, controls.target.z),
     t: 0
   };
 }
@@ -761,7 +714,7 @@ function closeMobileSheets() {
       startPos: camera.position.clone(),
       startTarget: controls.target.clone(),
       endPos: camera.position.clone(),
-      endTarget: new THREE.Vector3(controls.target.x, 1.48, controls.target.z),
+      endTarget: new THREE.Vector3(controls.target.x, 1.44, controls.target.z),
       t: 0
     };
   }
@@ -773,15 +726,25 @@ document.getElementById('btn-close-controls').addEventListener('click', closeMob
 document.getElementById('btn-close-bom').addEventListener('click', closeMobileSheets);
 
 // =========================================================================
-// 9. ZOOMABLE 2D BLUEPRINT & PART LIST MODAL
+// 9. OFFICIAL 2D BLUEPRINT / MANUAL PDF MODAL
 // =========================================================================
 const bpModal = document.getElementById('blueprint-modal');
-const bpImg = document.getElementById('bp-img');
-let bpZoom = 1.0;
+const bpPdfFrame = document.getElementById('bp-pdf-frame');
+const bpOpenNew = document.getElementById('bp-open-new');
+let currentPdfPage = '20';
+
+function setBlueprintPage(page) {
+  currentPdfPage = String(page);
+  const url = `./assets/jn65s_manual.pdf#page=${currentPdfPage}`;
+  bpPdfFrame.src = url;
+  bpOpenNew.href = url;
+  document.querySelectorAll('.bp-tab').forEach((t) => {
+    t.classList.toggle('active', t.dataset.page === currentPdfPage);
+  });
+}
 
 function openBlueprintModal() {
-  bpZoom = 1.0;
-  bpImg.style.transform = 'scale(1)';
+  setBlueprintPage(currentPdfPage);
   bpModal.classList.add('open');
 }
 
@@ -797,26 +760,7 @@ bpModal.addEventListener('click', (e) => {
 });
 
 document.querySelectorAll('.bp-tab').forEach((tab) => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.bp-tab').forEach((t) => t.classList.remove('active'));
-    tab.classList.add('active');
-    bpImg.src = tab.dataset.img;
-    bpZoom = 1.0;
-    bpImg.style.transform = 'scale(1)';
-  });
-});
-
-document.getElementById('bp-zoom-in').addEventListener('click', () => {
-  bpZoom = Math.min(3.0, bpZoom + 0.25);
-  bpImg.style.transform = `scale(${bpZoom})`;
-});
-document.getElementById('bp-zoom-out').addEventListener('click', () => {
-  bpZoom = Math.max(0.6, bpZoom - 0.25);
-  bpImg.style.transform = `scale(${bpZoom})`;
-});
-document.getElementById('bp-zoom-reset').addEventListener('click', () => {
-  bpZoom = 1.0;
-  bpImg.style.transform = 'scale(1)';
+  tab.addEventListener('click', () => setBlueprintPage(tab.dataset.page));
 });
 
 window.addEventListener('keydown', (e) => {
@@ -845,7 +789,6 @@ function animate() {
   requestAnimationFrame(animate);
   const dt = Math.min(0.05, clock.getDelta());
 
-  // Smooth camera transition
   if (camAnim) {
     camAnim.t = Math.min(1, camAnim.t + dt * 3.4);
     const ease = 1 - Math.pow(1 - camAnim.t, 3);
@@ -856,8 +799,6 @@ function animate() {
 
   animator.update(dt);
   controls.update();
-
-  // Keep world matrices up-to-date before projecting 3D callout pins
   model.root.updateMatrixWorld(true);
   updateCallouts();
 

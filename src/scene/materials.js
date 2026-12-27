@@ -26,56 +26,55 @@ function createGripBumpTexture() {
   c.width = 256;
   c.height = 256;
   const ctx = c.getContext('2d');
-  ctx.fillStyle = '#707070';
+  ctx.fillStyle = '#6c6c6c';
   ctx.fillRect(0, 0, 256, 256);
-  // Subtle micro-ribbed ergonomic rubber pattern
-  for (let y = 0; y < 256; y += 10) {
-    ctx.fillStyle = '#a8a8a8';
-    ctx.fillRect(0, y, 256, 4);
-    ctx.fillStyle = '#484848';
-    ctx.fillRect(0, y + 4, 256, 2);
+  for (let y = 0; y < 256; y += 12) {
+    ctx.fillStyle = '#a4a4a4';
+    ctx.fillRect(0, y, 256, 5);
+    ctx.fillStyle = '#424242';
+    ctx.fillRect(0, y + 5, 256, 2);
   }
   const tex = new THREE.CanvasTexture(c);
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(3, 5);
+  tex.repeat.set(3, 4);
   return tex;
 }
 
-// Vertical recessed JITOOL nameplate on cylinder side (matches official exploded diagram #20)
-function createVerticalLogoTexture() {
+// Direct red embossed JITOOL vertical logo on silver cast body (matches Catalog p.19 & Manual p.3)
+function createBodyLogoTexture() {
   const c = document.createElement('canvas');
   c.width = 256;
   c.height = 768;
   const ctx = c.getContext('2d');
 
-  // Recessed black aluminum plate with subtle silver bevel border
-  ctx.fillStyle = '#11141a';
+  // Subtle recessed cast-aluminum panel tone
+  ctx.fillStyle = '#c9d1dc';
   ctx.fillRect(0, 0, 256, 768);
-  ctx.strokeStyle = '#64748b';
-  ctx.lineWidth = 10;
+
+  // Subtle recessed panel border groove
+  ctx.strokeStyle = 'rgba(71, 85, 105, 0.45)';
+  ctx.lineWidth = 8;
   ctx.strokeRect(10, 10, 236, 748);
 
-  // Subtle crimson inner frame accent
-  ctx.strokeStyle = '#c81e24';
-  ctx.lineWidth = 4;
-  ctx.strokeRect(22, 22, 212, 724);
-
-  // Rotate and draw bold italic JITOOL wordmark vertically
   ctx.save();
   ctx.translate(128, 384);
   ctx.rotate(-Math.PI / 2);
 
-  ctx.fillStyle = '#e1262e';
-  ctx.font = '900 italic 114px "Arial Black", Impact, sans-serif';
+  // Drop bevel shadow for embossed cast-metal feel
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
+  ctx.font = '900 italic 128px "Arial Black", Impact, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText('JITOOL', 0, -4);
+  ctx.fillText('JITOOL', 4, 4);
 
-  // Crisp metallic highlight edge
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
-  ctx.strokeText('JITOOL', 0, -4);
+  // Signature crimson red JITOOL lettering
+  ctx.fillStyle = '#c81e24';
+  ctx.fillText('JITOOL', 0, 0);
+
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+  ctx.strokeText('JITOOL', 0, 0);
   ctx.restore();
 
   const tex = new THREE.CanvasTexture(c);
@@ -84,102 +83,96 @@ function createVerticalLogoTexture() {
   return tex;
 }
 
-// Magazine side nameplate decal: JITOOL | JS2228  OD16mm PB PIPE STAPLER
-function createMagDecalTexture() {
+// Iconic curved JN65S SIDING COIL NAILER drum magazine specification decal (matches Manual p.1, p.11, Catalog p.19)
+function createDrumDecalTexture() {
   const c = document.createElement('canvas');
   c.width = 1024;
-  c.height = 180;
-  const ctx = c.getContext('2d');
-
-  // Dark anodized slate metallic background
-  const grad = ctx.createLinearGradient(0, 0, 1024, 0);
-  grad.addColorStop(0, '#141820');
-  grad.addColorStop(0.5, '#1e2430');
-  grad.addColorStop(1, '#12161d');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 1024, 180);
-
-  // Top & bottom thin silver metallic pin-stripes
-  ctx.fillStyle = 'rgba(226, 232, 240, 0.35)';
-  ctx.fillRect(0, 8, 1024, 3);
-  ctx.fillRect(0, 169, 1024, 3);
-
-  // Crimson brand tab on left
-  ctx.fillStyle = '#d11f26';
-  ctx.fillRect(20, 26, 210, 128);
-  ctx.fillStyle = '#ffffff';
-  ctx.font = '900 italic 48px "Arial Black", Impact, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('JITOOL', 125, 92);
-
-  // Model name JS2228
-  ctx.fillStyle = '#f8fafc';
-  ctx.font = '900 66px "Segoe UI", Arial, sans-serif';
-  ctx.textAlign = 'left';
-  ctx.fillText('JS2228', 256, 78);
-
-  // Spec line
-  ctx.fillStyle = '#38bdf8';
-  ctx.font = '700 28px "Segoe UI", "Malgun Gothic", sans-serif';
-  ctx.fillText('OD16mm PB PIPE STAPLER', 258, 134);
-
-  // Right technical badge
-  ctx.strokeStyle = 'rgba(255,255,255,0.28)';
-  ctx.lineWidth = 3;
-  ctx.strokeRect(758, 34, 238, 112);
-
-  ctx.fillStyle = '#cbd5e1';
-  ctx.font = '700 24px monospace';
-  ctx.textAlign = 'center';
-  ctx.fillText('CROWN 22mm', 877, 72);
-  ctx.fillStyle = '#f87171';
-  ctx.font = '800 26px monospace';
-  ctx.fillText('LEG 28mm · AIR', 877, 114);
-
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
-  return tex;
-}
-
-// PB Heating Pipe texture with lengthwise red hot-water stripe along pipe axis (V)
-function createPbPipeTexture() {
-  const c = document.createElement('canvas');
-  c.width = 512;
   c.height = 512;
   const ctx = c.getContext('2d');
 
-  ctx.fillStyle = '#ebe6da';
-  ctx.fillRect(0, 0, 512, 512);
+  // Matte black label base with rounded frame
+  ctx.fillStyle = '#11141a';
+  ctx.fillRect(0, 0, 1024, 512);
+  ctx.strokeStyle = '#94a3b8';
+  ctx.lineWidth = 8;
+  ctx.strokeRect(8, 8, 1008, 496);
 
-  // Subtle pearlescent sheen band along pipe length
-  ctx.fillStyle = 'rgba(255,255,255,0.28)';
-  ctx.fillRect(48, 0, 44, 512);
+  // Crisp top white/silver header band
+  ctx.fillStyle = '#f1f5f9';
+  ctx.fillRect(20, 22, 984, 110);
 
-  // Crisp twin red heating-water stripes on both sides so visible from front & rear views!
-  ctx.fillStyle = '#dc2626';
-  ctx.fillRect(96, 0, 14, 512);
-  ctx.fillRect(116, 0, 5, 512);
-  ctx.fillRect(352, 0, 14, 512);
-  ctx.fillRect(372, 0, 5, 512);
-
-  // Subtle rotated spec text running along pipe length
-  ctx.save();
-  ctx.translate(184, 256);
-  ctx.rotate(-Math.PI / 2);
-  ctx.fillStyle = '#64748b';
-  ctx.font = '700 18px monospace';
-  ctx.textAlign = 'center';
+  // Bold red JN65S model title on left
+  ctx.fillStyle = '#c81e24';
+  ctx.font = '900 78px "Arial Black", "Segoe UI", sans-serif';
+  ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillText('PB-16x2.2T  OD16mm  HEATING PIPE', 0, 0);
-  ctx.restore();
+  ctx.fillText('JN65S', 44, 78);
+
+  // SIDING COIL NAILER subtitle on right
+  ctx.fillStyle = '#1e293b';
+  ctx.font = '800 40px "Segoe UI", Arial, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText('SIDING COIL NAILER', 976, 78);
+
+  // Left Column: NAIL LENGTH / SHANK / AIR PRESSURE specs
+  ctx.fillStyle = '#dc2626';
+  ctx.fillRect(30, 152, 230, 32);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 20px Arial, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('NAIL SPECIFICATIONS', 40, 169);
+
+  ctx.fillStyle = '#e2e8f0';
+  ctx.font = '700 22px monospace';
+  ctx.fillText('• 15° WIRE WELDED: 45~65mm', 34, 218);
+  ctx.fillText('• 15° PLASTIC SHEET: 32~65mm', 34, 254);
+  ctx.fillText('• SHANK DIA: Ø2.3~2.5mm', 34, 290);
+  ctx.fillText('• CAPACITY: 200~300 NAILS', 34, 326);
+
+  ctx.fillStyle = '#dc2626';
+  ctx.fillRect(30, 356, 230, 32);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 20px Arial, sans-serif';
+  ctx.fillText('AIR PRESSURE', 40, 373);
+
+  ctx.fillStyle = '#38bdf8';
+  ctx.font = '800 26px monospace';
+  ctx.fillText('70~120 PSI (5~8 kgf/cm²)', 34, 418);
+
+  // Right Column: ▲ DANGER warning box
+  ctx.strokeStyle = '#dc2626';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(530, 152, 464, 278);
+
+  ctx.fillStyle = '#dc2626';
+  ctx.fillRect(530, 152, 464, 48);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 28px Arial, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('▲ DANGER  SAFETY', 762, 178);
+
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '600 19px "Segoe UI", Arial, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('• Always wear ANSI safety goggles.', 550, 236);
+  ctx.fillText('• Disconnect air before loading/jam.', 550, 272);
+  ctx.fillText('• Never exceed 120 PSI (8 kgf/cm²).', 550, 308);
+  ctx.fillText('• Use compressed air only.', 550, 344);
+  ctx.fillText('• Keep fingers off trigger when moving.', 550, 380);
+
+  // Bottom brand bar
+  ctx.fillStyle = '#dc2626';
+  ctx.fillRect(20, 448, 984, 44);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 italic 26px "Arial Black", sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('JITOOL', 40, 472);
+  ctx.font = '700 22px Arial, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText('MADE IN KOREA  ·  www.jitool.com', 980, 472);
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(1, 2);
   tex.anisotropy = 8;
   return tex;
 }
@@ -187,163 +180,162 @@ function createPbPipeTexture() {
 export function createMaterials() {
   const sandBump = createSandCastBumpTexture();
   const gripBump = createGripBumpTexture();
-  const verticalLogoTex = createVerticalLogoTexture();
-  const magDecalTex = createMagDecalTexture();
-  const pbPipeTex = createPbPipeTexture();
+  const bodyLogoTex = createBodyLogoTexture();
+  const drumDecalTex = createDrumDecalTexture();
 
-  const materials = {
-    // Iconic JITOOL Crimson Red Cast Top Head Cap (#2)
+  return {
+    // Crimson red cast top head cap (#6)
     jitoolRedCap: new THREE.MeshPhysicalMaterial({
       color: 0xc81e24,
       metalness: 0.24,
-      roughness: 0.28,
-      clearcoat: 0.55,
-      clearcoatRoughness: 0.18,
+      roughness: 0.26,
+      clearcoat: 0.58,
+      clearcoatRoughness: 0.16,
       bumpMap: sandBump,
       bumpScale: 0.0025
     }),
 
-    // Crimson matte accent (pusher, depth dial ring, safety detail)
+    // Vibrant red trigger (#50) & red knurled depth dial (#47)
     jitoolRedAccent: new THREE.MeshPhysicalMaterial({
       color: 0xdc2626,
-      metalness: 0.15,
-      roughness: 0.36,
-      clearcoat: 0.35
+      metalness: 0.14,
+      roughness: 0.34,
+      clearcoat: 0.38
     }),
 
-    // Bead-blasted Silver Cast Aluminum Body (#20) & End Cap (#24)
+    // Bright cast-aluminum silver body (#25) & end cap (#27)
     castAluminum: new THREE.MeshPhysicalMaterial({
-      color: 0xd3dae3,
+      color: 0xd4dbe4,
       metalness: 0.80,
-      roughness: 0.33,
-      clearcoat: 0.10,
+      roughness: 0.32,
+      clearcoat: 0.12,
       bumpMap: sandBump,
       bumpScale: 0.004
     }),
 
-    // Cutaway translucent front housing shell for Body (#20)
+    // Front cutaway shell (+Z) for cast-aluminum body
     castAluminumCutaway: new THREE.MeshPhysicalMaterial({
-      color: 0xd3dae3,
+      color: 0xd4dbe4,
       metalness: 0.80,
-      roughness: 0.33,
-      clearcoat: 0.10,
+      roughness: 0.32,
+      clearcoat: 0.12,
       bumpMap: sandBump,
       bumpScale: 0.004
     }),
 
-    // Ergonomic matte charcoal rubber grip (#21)
+    // Ergonomic matte charcoal rubber grip (#24)
     rubberGrip: new THREE.MeshStandardMaterial({
-      color: 0x1a1e26,
+      color: 0x191d25,
       metalness: 0.05,
-      roughness: 0.86,
+      roughness: 0.88,
       bumpMap: gripBump,
       bumpScale: 0.012
     }),
 
-    // Dark anodized extruded aluminum magazine (#61)
-    magDarkAnodized: new THREE.MeshPhysicalMaterial({
-      color: 0x222833,
-      metalness: 0.72,
-      roughness: 0.30,
-      clearcoat: 0.16
+    // Matte black rotating top exhaust cover (#3), dust cover (#23), drum body (#100)
+    matteBlack: new THREE.MeshStandardMaterial({
+      color: 0x1a1e26,
+      metalness: 0.18,
+      roughness: 0.56
     }),
 
-    // Brushed metallic titanium-silver hinged magazine cover (#91)
-    magCoverSilver: new THREE.MeshPhysicalMaterial({
-      color: 0xbac4d0,
-      metalness: 0.84,
-      roughness: 0.26,
-      clearcoat: 0.14
+    // Semi-translucent dark-smoke polycarbonate magazine cover (#95)
+    smokeDrumCover: new THREE.MeshPhysicalMaterial({
+      color: 0x1f2633,
+      metalness: 0.08,
+      roughness: 0.24,
+      clearcoat: 0.55,
+      transparent: true,
+      opacity: 0.82
     }),
 
-    // Hardened dark tool steel for PB-pipe arched nose (#54, #56, #58)
+    // Hardened dark gunmetal steel nose (#64), door (#81), feed piston cap
     machinedSteel: new THREE.MeshStandardMaterial({
-      color: 0x353c48,
+      color: 0x343c48,
       metalness: 0.86,
       roughness: 0.28
     }),
 
-    // Matte black polymer/steel (trigger, exhaust deflector, latch lever, depth dial)
-    matteBlack: new THREE.MeshStandardMaterial({
-      color: 0x191d24,
-      metalness: 0.24,
-      roughness: 0.56
-    }),
-
-    // Neoprene/nitrile rubber gaskets & O-rings
-    gasketBlack: new THREE.MeshStandardMaterial({
-      color: 0x111318,
-      metalness: 0.04,
-      roughness: 0.90
-    }),
-
-    // Mirror chrome steel (bolts, driver blade, contact foot, air plug)
+    // Mirror chrome steel (driver blade #15, bolts, air plug #29, contact arm #77)
     chromeSteel: new THREE.MeshStandardMaterial({
       color: 0xe6ecf4,
       metalness: 0.94,
       roughness: 0.14
     }),
 
-    // Precision CNC aluminum (internal cylinder sleeve #11, piston head #14)
+    // CNC machined aluminum (internal cylinder #17, piston head #15, head valve #11)
     machinedAluminum: new THREE.MeshStandardMaterial({
-      color: 0xdfe6ef,
+      color: 0xe0e7f0,
       metalness: 0.88,
       roughness: 0.20
     }),
 
-    // CNC Brass (trigger valve cartridge #74, coupler base)
+    // CNC Brass (internal trigger valve #30, air coupler hex base)
     brass: new THREE.MeshStandardMaterial({
       color: 0xd4a443,
       metalness: 0.92,
       roughness: 0.22
     }),
 
-    // High-durometer amber urethane shock bumper (#19)
+    // Amber urethane shock bumper (#22)
     urethaneBumper: new THREE.MeshPhysicalMaterial({
       color: 0xc26318,
       metalness: 0.06,
-      roughness: 0.38,
+      roughness: 0.36,
       clearcoat: 0.35
     }),
 
-    // Galvanized 22mm wide-crown staples
-    stapleZinc: new THREE.MeshStandardMaterial({
-      color: 0xe2e8f0,
-      metalness: 0.90,
-      roughness: 0.20
+    // White/light-grey nylon 4-step adjustable coil platform (#99)
+    platformWhite: new THREE.MeshStandardMaterial({
+      color: 0xe5e9f0,
+      metalness: 0.08,
+      roughness: 0.42
     }),
 
-    // Side vertical JITOOL nameplate decal
-    verticalLogoDecal: new THREE.MeshStandardMaterial({
-      map: verticalLogoTex,
-      roughness: 0.32,
-      metalness: 0.28
+    // Removable yellow/cream protective No-Mar Pad (#102)
+    noMarYellow: new THREE.MeshPhysicalMaterial({
+      color: 0xeab308,
+      metalness: 0.05,
+      roughness: 0.40,
+      clearcoat: 0.25
     }),
 
-    // Magazine side spec decal
-    magDecal: new THREE.MeshStandardMaterial({
-      map: magDecalTex,
-      roughness: 0.30,
-      metalness: 0.32
+    // 15° Siding Coil Nails (galvanized/bronze steel shanks + yellow plastic collation band!)
+    coilNailSteel: new THREE.MeshStandardMaterial({
+      color: 0xd1b072,
+      metalness: 0.88,
+      roughness: 0.24
     }),
 
-    // Optional OD16mm PB Heating Pipe
-    pbPipe: new THREE.MeshPhysicalMaterial({
-      map: pbPipeTex,
-      roughness: 0.26,
+    coilPlasticBand: new THREE.MeshStandardMaterial({
+      color: 0xd9b310,
+      metalness: 0.05,
+      roughness: 0.48
+    }),
+
+    // Rubber gaskets & O-rings
+    gasketBlack: new THREE.MeshStandardMaterial({
+      color: 0x111318,
       metalness: 0.04,
-      clearcoat: 0.45,
-      clearcoatRoughness: 0.16
+      roughness: 0.90
     }),
 
-    // Optional Floor Heating Insulation Board
-    insulationBoard: new THREE.MeshStandardMaterial({
-      color: 0x2a3648,
-      roughness: 0.82,
-      metalness: 0.05
+    // Side vertical red JITOOL embossed logo decal
+    bodyLogoDecal: new THREE.MeshStandardMaterial({
+      map: bodyLogoTex,
+      roughness: 0.34,
+      metalness: 0.52
     }),
 
-    // Air exhaust puff particle material
+    // Curved JN65S SIDING COIL NAILER drum decal
+    drumDecal: new THREE.MeshStandardMaterial({
+      map: drumDecalTex,
+      roughness: 0.32,
+      metalness: 0.16,
+      side: THREE.FrontSide
+    }),
+
+    // Top exhaust puff cloud
     airPuff: new THREE.MeshBasicMaterial({
       color: 0xdbeafe,
       transparent: true,
@@ -351,6 +343,4 @@ export function createMaterials() {
       depthWrite: false
     })
   };
-
-  return materials;
 }

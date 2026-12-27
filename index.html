@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>JITOOL JS2228 — 3D CAD &amp; 부품 뷰어</title>
+  <title>JITOOL JN65S — Siding Coil Nailer 3D CAD 뷰어</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -19,8 +19,8 @@
     <div class="brand-pill">
       <div class="brand-logo">JITOOL</div>
       <div class="brand-meta">
-        <h1>JS2228 <span class="desktop-title-ext">3D CAD 뷰어</span></h1>
-        <span>OD16mm 난방용 PB 파이프 고정용 에어 스테플러 · 공식 90종 BOM (2026.08.19)</span>
+        <h1>JN65S <span class="desktop-title-ext">3D CAD 뷰어</span></h1>
+        <span>15° 사이딩 코일 네일러 · 32~65mm · 공식 102종 BOM (2024.07.09)</span>
       </div>
     </div>
 
@@ -28,7 +28,7 @@
       <button id="btn-callouts" class="btn active" title="3D 모델 위 부품 번호 표시/숨김 (클릭 시 부품리스트 이동)">🏷 번호 ON</button>
       <button id="btn-studio" class="btn" title="배경 스튜디오 테마 전환">☀ 스튜디오</button>
       <button id="btn-autorotate" class="btn" title="360° 자동 회전">⟳ 자동 회전</button>
-      <button id="btn-blueprint" class="btn" title="2D 원본 분해도 및 파트리스트">📐 2D 도면</button>
+      <button id="btn-blueprint" class="btn" title="공식 2D 분해도 및 매뉴얼 PDF">📐 2D 도면</button>
       <button id="btn-toggle-drawer" class="btn active" title="부품 리스트 열기/닫기">📋 부품 리스트</button>
     </div>
   </header>
@@ -68,17 +68,21 @@
     <section class="panel-card">
       <div class="panel-title">
         <span>작동 시뮬레이션</span>
-        <span class="badge-tag">5~7.5kg/cm²</span>
+        <span class="badge-tag">5~8kgf/cm²</span>
       </div>
       <div class="sim-actions">
         <button id="btn-fire" class="btn btn-primary">
           <span>⚡ 타정 테스트</span>
-          <span id="staple-count" class="nail-badge">100/100</span>
+          <span id="nail-count" class="nail-badge">200/200</span>
         </button>
         <div class="sim-row-2">
-          <button id="btn-mag" class="btn">📂 매거진 열기</button>
-          <button id="btn-pipe" class="btn">🟠 PB 파이프</button>
+          <button id="btn-mag" class="btn">📂 드럼 열기</button>
+          <button id="btn-platform" class="btn">⚙ 높이 1단</button>
         </div>
+        <button id="btn-nomar" class="btn active">
+          <span>🟡 노 마 패드 (#102)</span>
+          <span id="nomar-state" class="nail-badge">장착</span>
+        </button>
       </div>
     </section>
 
@@ -92,9 +96,9 @@
         <button class="btn cam-btn active" data-cam="iso">3/4 뷰</button>
         <button class="btn cam-btn" data-cam="front">좌측면</button>
         <button class="btn cam-btn" data-cam="back">우측면</button>
-        <button class="btn cam-btn" data-cam="nose">아치 노즈</button>
+        <button class="btn cam-btn" data-cam="drum">코일 드럼</button>
+        <button class="btn cam-btn" data-cam="nose">노즈/도어</button>
         <button class="btn cam-btn" data-cam="top">상단뷰</button>
-        <button class="btn cam-btn" data-cam="rear">에어플러그</button>
       </div>
     </section>
   </aside>
@@ -104,74 +108,57 @@
     <div class="sheet-mobile-header">
       <div class="sheet-grabber"></div>
       <div class="sheet-header-row">
-        <strong>JS2228 공식 파트리스트 · 제원</strong>
+        <strong>JN65S 공식 파트리스트 · 제원</strong>
         <button id="btn-close-bom" class="hud-close" aria-label="닫기">✕</button>
       </div>
     </div>
 
     <div class="drawer-tabs">
-      <button class="drawer-tab active" data-tab="bom">부품 리스트 (90)</button>
+      <button class="drawer-tab active" data-tab="bom">부품 리스트 (102)</button>
       <button class="drawer-tab" data-tab="specs">제품 제원</button>
     </div>
 
-    <!-- Tab 1: Official 90-Part BOM -->
+    <!-- Tab 1: Official 102-Part BOM -->
     <div id="tab-bom" class="drawer-body">
-      <input id="bom-search" class="search-box" type="search" placeholder="부품번호, 부품명, 파트코드 검색 (예: 56, 뎁스, JS2228)" />
+      <input id="bom-search" class="search-box" type="search" placeholder="부품번호, 부품명, 파트코드 검색 (예: 95, 도어, JN65S)" />
       <div id="group-chips" class="group-chips"></div>
       <div id="bom-list" class="bom-list"></div>
     </div>
 
-    <!-- Tab 2: Specs & PB Pipe Staple Diagram -->
+    <!-- Tab 2: Specs & 15° Coil Nail / 4-Step Platform Guide -->
     <div id="tab-specs" class="drawer-body" style="display:none;">
       <div class="spec-card">
-        <h3>JITOOL JS2228 주요 제원</h3>
+        <h3>JITOOL JN65S 주요 제원</h3>
         <table class="spec-table">
-          <tr><td>모델명</td><td>JS2228</td></tr>
-          <tr><td>구동 방식</td><td>압축공기식 (Pneumatic)</td></tr>
-          <tr><td>적용 배관</td><td>OD16mm 난방용 PB 파이프</td></tr>
-          <tr><td>스테플 규격</td><td>22mm 크라운 × 28mm 다리</td></tr>
-          <tr><td>사용 공기압</td><td>5.0 ~ 7.5 kg/cm²</td></tr>
-          <tr><td>장전 용량</td><td>100 Staples (탑 로딩)</td></tr>
-          <tr><td>깊이 조절</td><td>뎁스 다이얼 (#46) 탑재</td></tr>
-          <tr><td>안전 장치</td><td>콘텍트 풋 + 세이프티 바</td></tr>
-          <tr><td>도면 개정일</td><td>2026.08.19</td></tr>
+          <tr><td>형식 / 모델</td><td>Siding Coil Nailer / JN65S</td></tr>
+          <tr><td>크기 (L×H×W)</td><td>305 × 263 × 126 mm</td></tr>
+          <tr><td>중량</td><td>2.1 kg (4.6 lbs)</td></tr>
+          <tr><td>사용 공기압</td><td>5.0 ~ 8.0 kgf/cm² (70~120 PSI)</td></tr>
+          <tr><td>에어 접속경</td><td>1/4" NPT</td></tr>
+          <tr><td>장전 용량</td><td>1 Roll (200 ~ 300발)</td></tr>
+          <tr><td>와이어 연결못</td><td>15° · 45 ~ 65 mm</td></tr>
+          <tr><td>플라스틱 시트못</td><td>15° · 32 ~ 65 mm</td></tr>
+          <tr><td>못 굵기 / 머리</td><td>Ø2.3~2.5 / Ø5.0~6.0 mm</td></tr>
         </table>
       </div>
 
       <div class="spec-card">
-        <h3>OD16mm PB 파이프 고정 단면 구조</h3>
-        <div class="pipe-diagram-box">
-          <svg viewBox="0 0 260 128" width="100%" aria-label="22mm 스테플과 OD16mm PB 파이프 단면">
-            <!-- Insulation Floor Base -->
-            <rect x="16" y="84" width="228" height="32" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
-            <text x="130" y="104" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700">난방 단열재 (XPS / 아이소핑크)</text>
-            <!-- Wide 22mm Crown Staple Straddling Pipe -->
-            <path d="M 86 108 L 86 38 L 174 38 L 174 108" fill="none" stroke="#e2e8f0" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
-            <!-- OD16mm PB Pipe Circle -->
-            <circle cx="130" cy="64" r="20" fill="#e7e2d5" stroke="#cbd5e1" stroke-width="2"/>
-            <circle cx="130" cy="64" r="13" fill="#0f172a"/>
-            <path d="M 118 52 A 17 17 0 0 1 142 52" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
-            <text x="130" y="67" text-anchor="middle" fill="#f8fafc" font-size="8.5" font-weight="800">Ø16</text>
-            <!-- Dimension Lines -->
-            <line x1="86" y1="22" x2="174" y2="22" stroke="#38bdf8" stroke-width="1.2"/>
-            <line x1="86" y1="17" x2="86" y2="27" stroke="#38bdf8" stroke-width="1.2"/>
-            <line x1="174" y1="17" x2="174" y2="27" stroke="#38bdf8" stroke-width="1.2"/>
-            <text x="130" y="16" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="800">크라운 폭 22mm</text>
-            <line x1="194" y1="38" x2="194" y2="108" stroke="#f87171" stroke-width="1.2"/>
-            <line x1="189" y1="38" x2="199" y2="38" stroke="#f87171" stroke-width="1.2"/>
-            <line x1="189" y1="108" x2="199" y2="108" stroke="#f87171" stroke-width="1.2"/>
-            <text x="225" y="76" text-anchor="middle" fill="#f87171" font-size="10" font-weight="800">28mm</text>
-          </svg>
-        </div>
+        <h3>플렛폼 4단계 높이 조절 (#99)</h3>
+        <table class="spec-table">
+          <tr><td>Step 4 (상단)</td><td>32, 38 mm (1-1/4", 1-1/2")</td></tr>
+          <tr><td>Step 3</td><td>40, 45 mm (1-5/8", 1-3/4")</td></tr>
+          <tr><td>Step 2</td><td>50, 57 mm (2", 2-1/4")</td></tr>
+          <tr><td>Step 1 (하단)</td><td>60, 65 mm (2-3/8", 2-1/2")</td></tr>
+        </table>
       </div>
 
       <div class="spec-card">
         <h3>주요 적용 분야</h3>
         <ul class="app-list">
-          <li>바닥 난방용 OD16mm PB 파이프 단열재 고속 고정</li>
-          <li>수동 U클립 대비 작업 속도 대폭 향상</li>
-          <li>아치형 전용 노즈로 배관 파손 없는 정밀 중앙 정렬</li>
-          <li>뎁스 다이얼 조절로 파이프 압착 방지</li>
+          <li>시멘트·목재 사이딩 외장 마감 시공</li>
+          <li>지붕 철판·데크 및 외장 판넬 고정</li>
+          <li>목조주택 OSB 쉬딩 및 펜스 작업</li>
+          <li>노 마 패드(#102)로 마감면 흠집 방지</li>
         </ul>
       </div>
     </div>
@@ -221,23 +208,22 @@
     </button>
   </nav>
 
-  <!-- Zoomable 2D Original Blueprint & Part List Modal -->
-  <div id="blueprint-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="2D 원본 도면 뷰어">
+  <!-- Official 2D Blueprint & Manual PDF Modal -->
+  <div id="blueprint-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="2D 원본 도면 및 매뉴얼">
     <div class="modal-card">
       <div class="modal-header">
         <div class="modal-tabs">
-          <button class="btn bp-tab active" data-img="./assets/exploded.png">JS2228 원본 분해도</button>
-          <button class="btn bp-tab" data-img="./assets/partlist.png">JS2228 공식 파트리스트 (90종)</button>
+          <button class="btn bp-tab active" data-page="20">JN65S 분해도 (p.20)</button>
+          <button class="btn bp-tab" data-page="21">공식 파트리스트 (p.21)</button>
+          <button class="btn bp-tab" data-page="18">제품 제원 (p.18)</button>
         </div>
         <div class="modal-tools">
-          <button id="bp-zoom-out" class="btn">－</button>
-          <button id="bp-zoom-reset" class="btn">100%</button>
-          <button id="bp-zoom-in" class="btn">＋</button>
+          <a id="bp-open-new" class="btn" href="./assets/jn65s_manual.pdf#page=20" target="_blank" rel="noopener">↗ 새 탭에서 열기</a>
           <button id="bp-close" class="btn btn-primary">닫기 ✕</button>
         </div>
       </div>
-      <div class="modal-body">
-        <img id="bp-img" src="./assets/exploded.png" alt="JS2228 2D 원본 분해도" />
+      <div class="modal-body pdf-body">
+        <iframe id="bp-pdf-frame" title="JN65S 공식 2D 분해도 및 매뉴얼 PDF" src="about:blank"></iframe>
       </div>
     </div>
   </div>
